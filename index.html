@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgroGuia</title>
+<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho e feijão, manuais pagos de suínos, frangos e repolho e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
+<style>
+:root{--bg:#f2f6ee;--fg:#1c2a1d;--muted:#5b6b5c;--card:#ffffff;--line:#d5dfd0;--green:#2e6b34;--green-fg:#ffffff;--tomato:#c8372d;--soft:#e4eedd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a13;--fg:#e8f0e4;--muted:#9fb09f;--card:#1b261c;--line:#2c3b2d;--green:#6fbf76;--green-fg:#0f1a10;--tomato:#ff7a6e;--soft:#223224}}
+:root[data-theme="dark"]{--bg:#121a13;--fg:#e8f0e4;--muted:#9fb09f;--card:#1b261c;--line:#2c3b2d;--green:#6fbf76;--green-fg:#0f1a10;--tomato:#ff7a6e;--soft:#223224}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+h1{font-size:1.9rem}
+h2{font-size:1.4rem;margin:28px 0 10px}
+h3{font-size:1.1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+.sub{color:var(--muted);margin-top:6px}
+nav{display:flex;gap:8px;margin:18px 0 6px}
+nav button{flex:1;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--green);color:var(--green-fg);border-color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.crops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.crop{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;color:var(--muted)}
+.crop.on{border:2px solid var(--tomato);color:var(--fg);font-weight:700}
+.crop small{display:block;font-weight:400;color:var(--muted)}
+details{border:1px solid var(--line);background:var(--card);border-radius:10px;margin:8px 0;padding:0 14px}
+summary{cursor:pointer;padding:13px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--tomato);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details>div{padding-bottom:12px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:4px 0}
+.note{background:var(--soft);border-left:4px solid var(--tomato);padding:10px 12px;border-radius:6px;margin:12px 0;font-size:.95rem}
+label{display:block;font-weight:600;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+textarea{min-height:120px;resize:vertical}
+.go{margin-top:18px;width:100%;padding:14px;border:0;border-radius:10px;background:var(--tomato);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.box{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;margin:14px 0}
+.out{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;margin-top:12px;font-size:.95rem}
+[hidden]{display:none}
+.price{font-weight:700;color:var(--tomato)}
+button.crop{font:inherit;text-align:left;cursor:pointer;width:100%}
+ol{margin:0 0 10px;padding-left:20px}
+.lock{margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>AgroGuia</h1>
+<p class="sub">Manual agrícola e assistência técnica. Aprenda a produzir e peça ajuda quando precisar.</p>
+<nav role="tablist">
+<button role="tab" id="t-manual" aria-selected="true">Manual</button>
+<button role="tab" id="t-ajuda" aria-selected="false">Pedir assistência</button>
+</nav>
+
+<section id="manual">
+<h2>Culturas e animais</h2>
+<div class="crops">
+<div class="crop on">Tomate<small>Guia completo</small></div>
+<button class="crop on" data-id="guia-milho">Milho<small>Guia completo</small></button>
+<button class="crop on" data-id="guia-feijao">Feijão<small>Guia completo</small></button>
+<button class="crop on" data-go="repolho">Repolho<small>Manual pago, 250 MT</small></button>
+<button class="crop on" data-go="frangos">Frangos<small>Manual pago, 200 MT</small></button>
+<div class="crop">Cabras<small>Em breve</small></div>
+<button class="crop on" data-go="suinos">Suínos<small>Manual pago, 170 MT</small></button>
+</div>
+
+<h2>Tomate: guia completo</h2>
+<details open><summary>1. Escolha do terreno e do solo</summary><div>
+<ul>
+<li>Terreno plano ou com pouca inclinação, com sol o dia todo e acesso a água para regar.</li>
+<li>Solo franco, profundo e que não encharque. Evite locais onde a água fica parada.</li>
+<li>Não plante tomate onde, nos últimos 3 anos, houve tomate, batata, pimento ou beringela. Essas culturas partilham as mesmas doenças.</li>
+</ul></div></details>
+
+<details><summary>2. Viveiro (produzir as mudas)</summary><div>
+<ul>
+<li>Semeie em canteiro ou bandejas com terra fina misturada com composto.</li>
+<li>Semeie em linhas, com cerca de 1 cm de profundidade, e cubra com palha leve. Regue todos os dias, de manhã e ao fim da tarde.</li>
+<li>As mudas ficam prontas em 25 a 30 dias, com 4 a 5 folhas verdadeiras e cerca de 15 cm.</li>
+<li>Uma semana antes de transplantar, reduza a rega e deixe as mudas apanhar mais sol para endurecerem.</li>
+</ul></div></details>
+
+<details><summary>3. Preparo e transplante</summary><div>
+<ul>
+<li>Lavre ou cave o terreno e misture composto ou esterco curtido (bem curado) na cova ou na linha.</li>
+<li>Espaçamento comum: cerca de 1 m entre linhas e 40 a 50 cm entre plantas.</li>
+<li>Transplante ao fim da tarde ou em dia nublado, enterrando a muda até as primeiras folhas, e regue logo.</li>
+</ul></div></details>
+
+<details><summary>4. Rega e adubação</summary><div>
+<ul>
+<li>Regue de forma regular, na base da planta, sem molhar as folhas. Água irregular faz o fruto rachar e apodrecer na ponta.</li>
+<li>Cubra o chão com palha seca (cobertura morta) para guardar a humidade e travar as ervas daninhas.</li>
+<li>Adube de fundo no transplante e faça uma ou duas adubações de cobertura (uma quando começa a florir e outra quando surgem os primeiros frutos). A dose depende do solo e do produto, por isso peça orientação técnica.</li>
+</ul></div></details>
+
+<details><summary>5. Estacas, desbrota e limpezas</summary><div>
+<ul>
+<li>Coloque estacas e amarre a planta com fio macio. Frutos fora do chão apodrecem menos.</li>
+<li>Retire os rebentos que nascem entre o caule e as folhas (desbrota) nas variedades de crescimento alto.</li>
+<li>Retire folhas velhas e doentes da parte de baixo e capine o terreno com frequência.</li>
+</ul></div></details>
+
+<details><summary>6. Pragas e doenças mais comuns</summary><div>
+<ul>
+<li><b>Traça do tomateiro (Tuta absoluta):</b> lagartas fazem galerias nas folhas e furam os frutos.</li>
+<li><b>Mosca-branca e pulgões:</b> sugam a seiva e passam vírus; as folhas enrolam e amarelam.</li>
+<li><b>Requeima (míldio):</b> manchas escuras nas folhas e frutos em tempo húmido e fresco; espalha-se muito rápido.</li>
+<li><b>Murchidão bacteriana:</b> a planta murcha de repente, mesmo com solo húmido. Não tem cura: arranque e queime as plantas doentes.</li>
+</ul>
+<p class="note">Prevenção vale mais do que remédio: rotação de culturas, mudas sadias, espaço entre plantas, folhas secas e terreno limpo. Para produtos de controle, procure o técnico ou a loja agrária e siga o rótulo.</p>
+</div></details>
+
+<details><summary>7. Colheita e venda</summary><div>
+<ul>
+<li>A colheita começa cerca de 70 a 90 dias após o transplante e continua por várias semanas.</li>
+<li>Para vender longe, colha quando o fruto está começando a ficar vermelho. Para vender perto, deixe amadurecer na planta.</li>
+<li>Colha de manhã cedo, use caixas limpas e não empilhe demais, para não esmagar os frutos de baixo.</li>
+<li>Anote gastos e vendas de cada campanha. Só assim você sabe se teve lucro.</li>
+</ul></div></details>
+<h2 id="guia-milho">Milho: guia completo</h2><details open><summary>1. Solo e época</summary><div><ul>
+<li>Solo franco, profundo, que não encharca, com sol o dia todo.</li>
+<li>Semeie no início das chuvas, quando a terra já está bem molhada.</li>
+<li>Alterne com feijão ou outra leguminosa. Milho todo ano no mesmo lugar esgota o solo.</li>
+</ul></div></details><details><summary>2. Sementes</summary><div><ul>
+<li>Use semente melhorada de boa qualidade, de ciclo adequado à sua zona. Pergunte na loja agrária ou ao técnico.</li>
+<li>Semente de variedade comum pode ser guardada das melhores espigas. Semente de híbrido deve ser comprada todo ano.</li>
+</ul></div></details><details><summary>3. Preparo e sementeira</summary><div><ul>
+<li>Limpe o terreno, lavre ou abra covas e misture composto ou esterco curtido.</li>
+<li>Ponha 2 a 3 sementes por cova, a 3 a 5 cm de profundidade.</li>
+<li>Espaço: cerca de 75 cm entre linhas e 25 a 30 cm entre covas. Depois da germinação, deixe 1 planta por cova.</li>
+</ul></div></details><details><summary>4. Cuidados</summary><div><ul>
+<li>Primeira sacha aos 15 a 20 dias e segunda aos 35 a 40 dias. Terra no pé da planta ajuda a firmar.</li>
+<li>Adubo de cobertura entre 25 e 35 dias após a sementeira. A dose depende do solo e do produto: peça orientação técnica.</li>
+<li>Se faltar chuva na floração, regue. É a fase em que a falta de água mais prejudica.</li>
+</ul></div></details><details><summary>5. Pragas e doenças</summary><div><ul>
+<li><b>Lagarta-do-funil:</b> buracos nas folhas novas e resíduos parecidos com serragem no cartucho. Inspecione as plantas cedo e com frequência.</li>
+<li><b>Broca do colmo:</b> fura o caule. Queime ou enterre os restos da cultura depois da colheita.</li>
+<li><b>Estriga (Striga):</b> planta parasita que enfraquece o milho. Arranque antes de dar semente e faça rotação com feijão.</li>
+<li><b>Manchas e ferrugem nas folhas:</b> mais comuns em tempo húmido. Rotação e espaçamento correto ajudam.</li>
+<li>Para produtos de controle, procure o técnico e siga o rótulo.</li>
+</ul></div></details><details><summary>6. Colheita e secagem</summary><div><ul>
+<li>Colha quando as folhas da espiga estão secas e o grão está duro.</li>
+<li>Seque bem ao sol, em lona ou estrado, até o grão ficar bem seco (cerca de 13% de humidade). Grão que ainda está húmido apodrece e cria bolor.</li>
+<li>Debulhe só quando estiver seco.</li>
+</ul></div></details><details><summary>7. Armazenamento</summary><div><ul>
+<li>Guarde grão seco e limpo em sacos ou recipiente fechado, sobre estrados, longe da parede e do chão.</li>
+<li>Gorgulho e traça são os maiores inimigos do milho guardado. Vistorie de tempos em tempos.</li>
+<li>Descarte grão com bolor. Não coma nem venda.</li>
+</ul></div></details><details><summary>8. Contas</summary><div><ul>
+<li>Anote sementes, adubo, mão de obra, transporte e o que colheu. Compare com o preço de venda para ver o lucro.</li>
+<li>Muitas vezes vale mais esperar o preço subir e vender o milho guardado do que vender logo na colheita, desde que o grão esteja bem seco.</li>
+</ul></div></details><h2 id="guia-feijao">Feijão: guia completo</h2><details open><summary>1. Solo e época</summary><div><ul>
+<li>Solo solto, que não encharca. O feijão não gosta de água parada nem de frio forte.</li>
+<li>Semeie no início das chuvas ou em época fresca, se tiver água para regar.</li>
+<li>Alterne com milho. O feijão devolve nutrientes ao solo.</li>
+</ul></div></details><details><summary>2. Sementes</summary><div><ul>
+<li>Escolha semente sã, inteira e sem manchas nem furos.</li>
+<li>Existem variedades de arbusto e de trepador. Pergunte qual se adapta melhor à sua zona.</li>
+</ul></div></details><details><summary>3. Sementeira</summary><div><ul>
+<li>Ponha 2 a 3 sementes por cova, a 3 a 5 cm de profundidade.</li>
+<li>Espaço para variedade de arbusto: cerca de 40 a 50 cm entre linhas e 10 cm entre covas.</li>
+<li>Pode consorciar com milho, deixando espaço para os dois.</li>
+</ul></div></details><details><summary>4. Cuidados</summary><div><ul>
+<li>As raízes são rasas. Capine com cuidado, na 2.ª e na 4.ª semana.</li>
+<li>Não mexa nas plantas quando estão molhadas. Isso espalha doenças.</li>
+<li>Regue se faltar chuva na floração e na formação das vagens.</li>
+</ul></div></details><details><summary>5. Pragas e doenças</summary><div><ul>
+<li><b>Pulgões:</b> ficam na parte de baixo das folhas e passam vírus.</li>
+<li><b>Mosca-do-feijão:</b> mata plantinhas novas, que amarelam e murcham.</li>
+<li><b>Ferrugem, antracnose e mancha angular:</b> manchas nas folhas e nas vagens, em tempo húmido.</li>
+<li>Prevenção: semente sã, rotação de culturas e espaço entre as plantas.</li>
+<li>Para produtos de controle, peça orientação técnica.</li>
+</ul></div></details><details><summary>6. Colheita e secagem</summary><div><ul>
+<li>Colha quando a maioria das vagens está seca e amarelada, de manhã cedo para não abrirem no campo.</li>
+<li>Seque as vagens ao sol em lona. Depois debulhe com cuidado para não partir os grãos.</li>
+</ul></div></details><details><summary>7. Armazenamento</summary><div><ul>
+<li>Guarde só feijão bem seco, em recipiente ou saco bem fechado.</li>
+<li>O gorgulho do feijão é a principal praga do grão guardado. Vistorie com frequência e retire grãos furados.</li>
+</ul></div></details><details><summary>8. Contas</summary><div><ul>
+<li>Anote semente, mão de obra, transporte e colheita. O feijão seco costuma ter bom preço quando guardado até a entressafra.</li>
+</ul></div></details><h2>Manuais pagos</h2>
+<div class="box" id="pago-frangos">
+<h3>Manual de criação de frangos</h3>
+<p><span class="price">200 MT</span> · acesso completo com código</p>
+<ol>
+<li>Pague 200 MT por e-Mola para 86 96 55 239.</li>
+<li>Envie o comprovativo pelo WhatsApp.</li>
+<li>Receba o seu código e digite abaixo.</li>
+</ol>
+<button class="go" id="zap-frangos" style="background:var(--green);color:var(--green-fg)">Enviar comprovativo</button>
+<label for="cod-frangos">Seu código</label>
+<input id="cod-frangos" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX">
+<button class="go" id="abrir-frangos">Abrir manual</button>
+<div id="out-frangos" class="lock" hidden></div>
+</div>
+<div class="box" id="pago-suinos">
+<h3>Manual de criação de suínos</h3>
+<p><span class="price">170 MT</span> · acesso completo com código</p>
+<ol>
+<li>Pague 170 MT por e-Mola para 86 96 55 239.</li>
+<li>Envie o comprovativo pelo WhatsApp.</li>
+<li>Receba o seu código e digite abaixo.</li>
+</ol>
+<button class="go" id="zap-suinos" style="background:var(--green);color:var(--green-fg)">Enviar comprovativo</button>
+<label for="cod-suinos">Seu código</label>
+<input id="cod-suinos" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX">
+<button class="go" id="abrir-suinos">Abrir manual</button>
+<div id="out-suinos" class="lock" hidden></div>
+</div>
+<div class="box" id="pago-repolho">
+<h3>Manual de repolho</h3>
+<p><span class="price">250 MT</span> · acesso completo com código</p>
+<ol>
+<li>Pague 250 MT por e-Mola para 86 96 55 239.</li>
+<li>Envie o comprovativo pelo WhatsApp.</li>
+<li>Receba o seu código e digite abaixo.</li>
+</ol>
+<button class="go" id="zap-repolho" style="background:var(--green);color:var(--green-fg)">Enviar comprovativo</button>
+<label for="cod-repolho">Seu código</label>
+<input id="cod-repolho" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX">
+<button class="go" id="abrir-repolho">Abrir manual</button>
+<div id="out-repolho" class="lock" hidden></div>
+</div>
+</section>
+
+<section id="ajuda" hidden>
+<h2>Pedir assistência técnica</h2>
+<p>Descreva o problema. Seu pedido é preparado em uma mensagem pronta para enviar ao técnico.</p>
+<label for="nome">Seu nome</label>
+<input id="nome" autocomplete="name">
+<label for="local">Onde fica a machamba ou criação (distrito ou aldeia)</label>
+<input id="local">
+<label for="serv">Tipo de atendimento</label>
+<select id="serv">
+<option>Online (chamada ou mensagem) · 75 MT</option>
+<option>Visita ao campo, transporte por conta do técnico · 500 MT</option>
+<option>Visita ao campo, transporte por conta do cliente · 250 MT</option>
+</select>
+<label for="tema">Assunto</label>
+<select id="tema">
+<option>Tomate</option><option>Milho</option><option>Feijão</option><option>Repolho</option><option>Frangos</option><option>Cabras</option><option>Suínos</option><option>Outro</option>
+</select>
+<label for="desc">O que está acontecendo?</label>
+<textarea id="desc" placeholder="Ex.: as folhas do tomate estão com manchas escuras há 5 dias e já apareceram nos frutos."></textarea>
+<button class="go" id="enviar">Preparar pedido</button>
+<div id="res" hidden>
+<div class="out" id="msg"></div>
+<button class="go" id="zap" style="background:var(--green);color:var(--green-fg)">Enviar por WhatsApp</button>
+<p class="sub" id="aviso"></p>
+</div>
+<div class="box" id="pag">
+<h3>Pagamento</h3>
+<ul>
+<li>Atendimento online (chamada ou mensagem): <b>75 MT</b></li>
+<li>Visita ao campo, transporte por conta do técnico: <b>500 MT</b></li>
+<li>Visita ao campo, transporte por conta do cliente: <b>250 MT</b> (pode variar conforme a distância)</li>
+</ul>
+<p id="pagtxt">Pague por e-Mola para 86 96 55 239 e envie o comprovativo pelo WhatsApp. O atendimento começa depois da confirmação.</p>
+</div>
+</section>
+</main>
+<script>
+// CONFIGURAÇÃO: número do WhatsApp com código do país, sem + nem espaços.
+var CONFIG={whatsapp:"258869655239"};
+
+var $=function(i){return document.getElementById(i)};
+function ver(v){
+  $("manual").hidden=v!=="manual";$("ajuda").hidden=v!=="ajuda";
+  $("t-manual").setAttribute("aria-selected",v==="manual");
+  $("t-ajuda").setAttribute("aria-selected",v==="ajuda");
+  try{history.replaceState(null,"","#"+(v==="ajuda"?"assistencia":"manual"))}catch(e){}
+  window.scrollTo(0,0);
+}
+$("t-manual").onclick=function(){ver("manual")};
+$("t-ajuda").onclick=function(){ver("ajuda")};
+function porHash(){ver(location.hash==="#assistencia"?"ajuda":"manual")}
+window.addEventListener("hashchange",porHash);porHash();
+
+
+var texto="";
+$("enviar").onclick=function(){
+  var n=$("nome").value.trim(),l=$("local").value.trim(),d=$("desc").value.trim();
+  if(!n||!d){$("aviso").textContent="";$("res").hidden=false;$("msg").textContent="Preencha pelo menos o seu nome e a descrição do problema.";$("zap").hidden=true;return}
+  texto="Pedido de assistência técnica\nNome: "+n+"\nLocal: "+(l||"não informado")+"\nAtendimento: "+$("serv").value+"\nAssunto: "+$("tema").value+"\nProblema: "+d;
+  $("msg").textContent=texto;$("res").hidden=false;$("zap").hidden=false;
+  $("aviso").textContent=CONFIG.whatsapp?"":"O número do técnico ainda não foi configurado. Toque no botão para copiar a mensagem e envie por onde preferir.";
+};
+$("zap").onclick=function(){
+  if(CONFIG.whatsapp){window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(texto),"_blank");return}
+  try{navigator.clipboard.writeText(texto).then(function(){$("aviso").textContent="Mensagem copiada."},function(){$("aviso").textContent="Não foi possível copiar. Selecione o texto acima e copie."})}catch(e){$("aviso").textContent="Não foi possível copiar. Selecione o texto acima e copie."}
+};
+var MANUAIS={"repolho":{"s": "ffXPbpSMl0YzAKa9BWjKZw==", "i": "XdTG1WUiTGJLLwiN", "c": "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", "n": "repolho", "p": 250},"frangos": {"s": "KbTAwC79ygIimBNoF0aWig==", "i": "duORWxH+8zrfJODe", "c": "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", "n": "criação de frangos", "p": 200}, "suinos": {"s": "LY14dn+zDkQiJzUM/g8NdQ==", "i": "FgJvkDatctSbc/ki", "c": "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", "n": "criação de suínos", "p": 170}};
+function b64(x){var b=atob(x),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+async function abrir(k){
+  var m=MANUAIS[k],out=$("out-"+k),code=$("cod-"+k).value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  out.hidden=false;
+  if(!code){out.textContent="Digite o código que recebeu depois do pagamento.";return}
+  try{
+    var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+    var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(m.s),iterations:150000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+    var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(m.i)},key,b64(m.c));
+    out.innerHTML=new TextDecoder().decode(pt);
+  }catch(e){out.textContent="Código incorreto. Confira e tente de novo."}
+}
+Object.keys(MANUAIS).forEach(function(k){
+  $("abrir-"+k).onclick=function(){abrir(k)};
+  $("zap-"+k).onclick=function(){window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Olá, paguei o manual de "+MANUAIS[k].n+" ("+MANUAIS[k].p+" MT) por e-Mola. Segue o comprovativo."),"_blank")};
+});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){$("pago-"+b.getAttribute("data-go")).scrollIntoView({behavior:"smooth"})}});
+document.querySelectorAll("[data-id]").forEach(function(b){b.onclick=function(){$(b.getAttribute("data-id")).scrollIntoView({behavior:"smooth"})}});
+</script>
+</body>
+</html>
