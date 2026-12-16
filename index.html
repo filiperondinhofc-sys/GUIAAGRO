@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e6b34">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>AgroGuia</title>
-<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho e feijão, manuais pagos de suínos, frangos e repolho e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
+<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho e feijão, manuais pagos de suínos, frangos e repolho, cadastro de usuários e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
 <style>
 :root{--bg:#f2f6ee;--fg:#1c2a1d;--muted:#5b6b5c;--card:#ffffff;--line:#d5dfd0;--green:#2e6b34;--green-fg:#ffffff;--tomato:#c8372d;--soft:#e4eedd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a13;--fg:#e8f0e4;--muted:#9fb09f;--card:#1b261c;--line:#2c3b2d;--green:#6fbf76;--green-fg:#0f1a10;--tomato:#ff7a6e;--soft:#223224}}
@@ -46,9 +50,32 @@ textarea{min-height:120px;resize:vertical}
 button.crop{font:inherit;text-align:left;cursor:pointer;width:100%}
 ol{margin:0 0 10px;padding-left:20px}
 .lock{margin-top:14px}
+.reg{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
+.reg>div{max-width:520px;margin:0 auto}
+.reg .err{color:var(--tomato);font-weight:600;margin-top:10px}
+.reg small{display:block;color:var(--muted);margin-top:12px;font-size:.88rem}
+.hp{position:absolute;left:-9999px}
 </style>
 </head>
 <body>
+<div class="reg" id="reg" hidden><div>
+<h1>Bem-vindo ao AgroGuia</h1>
+<p class="sub">Faça o seu cadastro para entrar. Leva menos de um minuto.</p>
+<label for="r-nome">Nome completo</label>
+<input id="r-nome" autocomplete="name">
+<label for="r-zap">Número de WhatsApp</label>
+<input id="r-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="84 000 0000">
+<label for="r-local">Distrito ou localidade</label>
+<input id="r-local" placeholder="Ex.: Lichinga">
+<label for="r-prod">O que você produz?</label>
+<select id="r-prod">
+<option>Culturas (plantas)</option><option>Animais</option><option>Culturas e animais</option><option>Ainda não produzo, quero aprender</option>
+</select>
+<input type="checkbox" id="r-bot" class="hp" tabindex="-1" autocomplete="off">
+<button class="go" id="r-ok">Entrar</button>
+<div class="err" id="r-err" role="alert"></div>
+<small>Seus dados são usados só para contato e assistência técnica do AgroGuia e não são vendidos nem partilhados.</small>
+</div></div>
 <main>
 <h1>AgroGuia</h1>
 <p class="sub">Manual agrícola e assistência técnica. Aprenda a produzir e peça ajuda quando precisar.</p>
@@ -314,6 +341,30 @@ Object.keys(MANUAIS).forEach(function(k){
 });
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){$("pago-"+b.getAttribute("data-go")).scrollIntoView({behavior:"smooth"})}});
 document.querySelectorAll("[data-id]").forEach(function(b){b.onclick=function(){$(b.getAttribute("data-id")).scrollIntoView({behavior:"smooth"})}});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+
+(function(){
+  var KEY="e310a9de-f3ee-47a2-914a-9148fbbf890c",LS="agroguia_cadastro";
+  var reg=$("reg"),err=$("r-err"),ok=$("r-ok");
+  function feito(){try{return !!localStorage.getItem(LS)}catch(e){return false}}
+  if(!feito()){reg.hidden=false;document.documentElement.style.overflow="hidden"}
+  ok.onclick=function(){
+    var nome=$("r-nome").value.trim(),zap=$("r-zap").value.trim(),loc=$("r-local").value.trim();
+    err.textContent="";
+    if(nome.length<3){err.textContent="Escreva o seu nome completo.";return}
+    if(zap.replace(/\D/g,"").length<9){err.textContent="Escreva um número de WhatsApp válido, com pelo menos 9 dígitos.";return}
+    if(!loc){err.textContent="Escreva o seu distrito ou localidade.";return}
+    ok.disabled=true;ok.textContent="Enviando...";
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:KEY,subject:"Novo cadastro no AgroGuia",from_name:"AgroGuia",name:nome,whatsapp:zap,local:loc,producao:$("r-prod").value,botcheck:$("r-bot").checked})})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(d&&d.success){try{localStorage.setItem(LS,"1")}catch(e){}reg.hidden=true;document.documentElement.style.overflow=""}
+      else{throw new Error("fail")}
+    })
+    .catch(function(){err.textContent="Não foi possível enviar. Verifique a internet e tente de novo.";ok.disabled=false;ok.textContent="Entrar"});
+  };
+})();
 </script>
 </body>
 </html>
