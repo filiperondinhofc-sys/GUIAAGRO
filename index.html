@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>AgroGuia</title>
-<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho, feijão, alface e caprinos, manuais pagos de suínos, frangos, repolho, batata-reno e pepino, desenhos ilustrados com medidas, fundo animado de área agrícola africana, cadastro de usuários e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
+<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho, feijão, alface e caprinos, manuais pagos de suínos, frangos, repolho, batata-reno e pepino, desenhos ilustrados com medidas, fundo animado de área agrícola africana, calculadora de plantas por área, suporte por WhatsApp, termos e condições, cadastro de usuários e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
 <style>
 :root{--panel:rgba(255,252,244,.9);--sk1:#9fd3ec;--sk2:#ffe7b3;--sun:#ffb938;--hfar:#a7d49a;--hmid:#76b86f;--hnear:#4f9a4f;--fld:#5b8f3b;--tree:#3d4a2c;--bg:#f5f2ea;--fg:#1b2a1f;--muted:#5d6b5f;--card:#fffdf8;--line:#e2ddcf;--green:#1f5a34;--green-fg:#fff;--tomato:#c43a2a;--tomato-fg:#fff;--soft:#ece8da;--h1:#173f26;--h2:#2b6b3f;--shadow:0 1px 2px rgba(27,42,31,.06),0 10px 28px rgba(27,42,31,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:rgba(15,23,17,.88);--sk1:#0c1a33;--sk2:#2c3f63;--sun:#eae6c8;--hfar:#24442f;--hmid:#1d3826;--hnear:#162d1d;--fld:#10241a;--tree:#0a140d;--bg:#0f1711;--fg:#ebf0e6;--muted:#9db09f;--card:#17221a;--line:#2a392c;--green:#6fbf76;--green-fg:#0d1a10;--tomato:#ff7f70;--tomato-fg:#2a0d09;--soft:#1f2d22;--h1:#0b1d12;--h2:#163a22;--shadow:none}}
@@ -106,6 +106,22 @@ input,select,textarea{font-size:16px}
 .fig figcaption{font-size:.78rem}
 .reg h1{font-size:1.4rem}
 .reg small{font-size:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{margin-top:16px;background:var(--soft);border-radius:14px;padding:14px 16px}
+.res b.big{display:block;font-family:Georgia,serif;font-size:1.7rem;color:var(--tomato);line-height:1.2}
+.res p{margin:6px 0 0;font-size:.92rem}
+#c-man{margin-top:12px}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:0;right:0;bottom:0;width:62%;background:url(data:image/jpeg;base64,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) 50% 30%/cover no-repeat;filter:blur(2.5px);transform:scale(1.06);-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+.hero>.logo,.hero>h1,.hero>p{position:relative;z-index:1}
+.hero p{max-width:19ch}
+.kebab{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.3);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+.menu{position:absolute;top:60px;right:12px;z-index:4;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.28);overflow:hidden}
+.menu button{display:block;width:100%;text-align:left;padding:13px 16px;border:0;background:transparent;color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
+.menu button+button{border-top:1px solid var(--line)}
+.pg .t{font-size:.88rem;max-height:58vh;overflow:auto;margin-top:8px;padding-right:4px}
+.pg .t h3{margin:14px 0 3px;font-size:.98rem}
+.pg .t p{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -141,11 +157,36 @@ input,select,textarea{font-size:16px}
 <div class="err" id="r-err" role="alert"></div>
 <small>Seus dados são usados só para contato e assistência técnica do AgroGuia e não são vendidos nem partilhados.</small>
 </div></div>
+<div class="reg pg" id="pg-sup" hidden><div>
+<h1>Suporte</h1>
+<p>Precisa de ajuda com o app, com um pagamento, com o código de um manual ou com um atendimento? Fale com a gente pelo WhatsApp:</p>
+<p><b>86 96 55 239</b></p>
+<button class="go" id="sup-zap" style="background:var(--green);color:var(--green-fg)">Falar no WhatsApp</button>
+<p class="sub" style="margin-top:14px">Respondemos assim que possível. Para pedir atendimento técnico, use a aba Assistência.</p>
+<button class="back" data-fechar style="width:100%">Fechar</button>
+</div></div>
+<div class="reg pg" id="pg-ter" hidden><div>
+<h1>Termos e condições</h1>
+<div class="t">
+<p>Ao usar o AgroGuia você concorda com estas regras.</p>
+<h3>1. Sobre o app</h3><p>O AgroGuia reúne manuais de produção agrícola e pecuária e oferece assistência técnica. Parte do conteúdo é gratuita e parte é paga. O app não é totalmente gratuito.</p>
+<h3>2. Conteúdo pago</h3><p>Os manuais pagos só abrem com um código. Para obtê-lo: pague por e-Mola, envie o comprovativo pelo WhatsApp e aguarde a confirmação. O código é de uso pessoal. É proibido partilhar, copiar, revender ou publicar os manuais pagos.</p>
+<h3>3. Pagamentos</h3><p>Depois que o código for liberado, o valor pago não é devolvido, a não ser em caso de erro comprovado do nosso lado. Os preços podem mudar. Vale o preço mostrado no app no momento do pagamento.</p>
+<h3>4. Assistência técnica</h3><p>O atendimento online (chamada ou mensagem) e a visita ao campo são pagos e começam depois da confirmação do pagamento. A visita ao campo só é feita na região de Lichinga. O cliente deve dar informações verdadeiras sobre o problema e combinar dia e hora.</p>
+<h3>5. Respeito</h3><p>O atendimento deve ser feito com respeito dos dois lados. Insultos, ameaças, assédio ou pressão indevida levam ao fim do atendimento, sem devolução do valor pago.</p>
+<h3>6. Limites das orientações</h3><p>Os manuais e a assistência são orientações técnicas de caráter educativo. O resultado depende do clima, do solo, do manejo e de outros fatores, por isso não garantimos produção nem lucro. Em caso de doença grave ou suspeita de peste, procure também o serviço de pecuária ou agricultura do distrito. Para produtos de controle e vacinas, siga sempre o rótulo e a orientação de um técnico.</p>
+<h3>7. Cadastro e dados</h3><p>Pedimos nome, WhatsApp, localidade e o que você produz, só para contato e assistência. Não vendemos nem partilhamos esses dados com terceiros. Eles são enviados ao nosso e-mail por um serviço de formulários.</p>
+<h3>8. Alterações</h3><p>Podemos atualizar o app, os conteúdos, os preços e estes termos. Continuar a usar o app depois disso significa aceitar a nova versão.</p>
+<h3>9. Contato</h3><p>Dúvidas: menu ⋮, Suporte, ou WhatsApp 86 96 55 239.</p>
+</div>
+<button class="back" data-fechar style="width:100%">Fechar</button>
+</div></div>
 <main>
-<header class="hero"><div class="logo">🍅</div><h1>AgroGuia</h1><p>Manual agrícola e assistência técnica para quem produz.</p></header>
+<header class="hero"><div class="logo">🍅</div><h1>AgroGuia</h1><p>Manual agrícola e assistência técnica para quem produz.</p><button class="kebab" id="mnu" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu" id="mnu-list" hidden><button data-pg="sup">Suporte</button><button data-pg="ter">Termos e condições</button></div></header>
 <nav role="tablist">
 <button role="tab" id="t-manual" aria-selected="true">Manual</button>
-<button role="tab" id="t-ajuda" aria-selected="false">Pedir assistência</button>
+<button role="tab" id="t-calc" aria-selected="false">Calculadora</button>
+<button role="tab" id="t-ajuda" aria-selected="false">Assistência</button>
 </nav>
 
 <section id="manual">
@@ -359,6 +400,29 @@ input,select,textarea{font-size:16px}
 </div></div>
 </section>
 
+<section id="calc" hidden>
+<h2>Calculadora de plantas</h2>
+<p class="sub">Descubra quantas plantas ou animais cabem na sua área.</p>
+<label for="c-cult">O que vai plantar ou criar?</label>
+<select id="c-cult">
+<optgroup label="Culturas"><option value="tomate">Tomate</option><option value="milho">Milho</option><option value="feijao">Feijão</option><option value="alface">Alface</option><option value="repolho">Repolho</option><option value="batata">Batata-reno</option><option value="pepino">Pepino</option></optgroup>
+<optgroup label="Animais"><option value="frangos">Frangos de corte</option><option value="suinos">Suínos de engorda</option><option value="caprinos">Caprinos (cabras)</option></optgroup>
+</select>
+<label for="c-modo">Como você mede a área?</label>
+<select id="c-modo"><option value="ha">Hectares</option><option value="m">Metros (comprimento × largura)</option><option value="m2">Metros quadrados (m²)</option></select>
+<div id="g-ha"><label for="c-ha">Área em hectares</label><input id="c-ha" inputmode="decimal" placeholder="Ex.: 0,5"></div>
+<div id="g-m" hidden><div class="two"><div><label for="c-comp">Comprimento (m)</label><input id="c-comp" inputmode="decimal" placeholder="Ex.: 20"></div><div><label for="c-larg">Largura (m)</label><input id="c-larg" inputmode="decimal" placeholder="Ex.: 10"></div></div></div>
+<div id="g-m2" hidden><label for="c-m2">Área em m²</label><input id="c-m2" inputmode="decimal" placeholder="Ex.: 200"></div>
+<div id="g-esp"><div class="two"><div><label for="c-lin">Entre linhas (cm)</label><input id="c-lin" inputmode="decimal"></div><div><label for="c-pl">Entre plantas (cm)</label><input id="c-pl" inputmode="decimal"></div></div></div>
+<div id="g-ani" hidden><label for="c-ani">Espaço por animal (m²)</label><input id="c-ani" inputmode="decimal"></div>
+<label for="c-res">Reservar para caminhos e bordas (%)</label>
+<input id="c-res" inputmode="decimal" value="10">
+<button class="go" id="c-btn">Calcular</button>
+<div class="res" id="c-out" hidden></div>
+<button class="back" id="c-man" hidden>Ver o manual</button>
+<p class="note">É uma estimativa. Falhas de terreno, pedras e árvores reduzem o número real. As medidas vêm dos manuais e você pode mudá-las.</p>
+</section>
+
 <section id="ajuda" hidden>
 <h2>Pedir assistência técnica</h2>
 <p>Descreva o problema. Seu pedido é preparado em uma mensagem pronta para enviar ao técnico.</p>
@@ -408,15 +472,16 @@ var CONFIG={whatsapp:"258869655239"};
 
 var $=function(i){return document.getElementById(i)};
 function ver(v){
-  $("manual").hidden=v!=="manual";$("ajuda").hidden=v!=="ajuda";
+  $("manual").hidden=v!=="manual";$("ajuda").hidden=v!=="ajuda";$("calc").hidden=v!=="calc";
   $("t-manual").setAttribute("aria-selected",v==="manual");
-  $("t-ajuda").setAttribute("aria-selected",v==="ajuda");
-  try{history.replaceState(null,"","#"+(v==="ajuda"?"assistencia":"manual"))}catch(e){}
+  $("t-ajuda").setAttribute("aria-selected",v==="ajuda");$("t-calc").setAttribute("aria-selected",v==="calc");
+  try{history.replaceState(null,"","#"+(v==="ajuda"?"assistencia":v==="calc"?"calculadora":"manual"))}catch(e){}
   window.scrollTo(0,0);
 }
 $("t-manual").onclick=function(){ver("manual")};
 $("t-ajuda").onclick=function(){ver("ajuda")};
-function porHash(){ver(location.hash==="#assistencia"?"ajuda":"manual")}
+$("t-calc").onclick=function(){ver("calc")};
+function porHash(){ver(location.hash==="#assistencia"?"ajuda":location.hash==="#calculadora"?"calc":"manual")}
 window.addEventListener("hashchange",porHash);porHash();
 
 
@@ -482,6 +547,62 @@ document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=function(
 function fis(){return $("serv").selectedIndex>0}
 $("serv").onchange=function(){$("reg-box").hidden=!fis()};
 $("regiao").onchange=function(){$("regiao-o").hidden=this.value!=="Outra"};
+
+(function(){
+  var C={
+    tomate:{n:"Tomate",l:100,p:45,s:[0.005,0.01],mu:1},
+    milho:{n:"Milho",l:75,p:25,s:[0.38,0.47]},
+    feijao:{n:"Feijão",l:45,p:10,s:[0.2,0.4]},
+    alface:{n:"Alface",l:28,p:28,s:[0.005,0.01],mu:1},
+    repolho:{n:"Repolho",l:60,p:45,s:[0.004,0.0055],mu:1},
+    batata:{n:"Batata-reno",l:80,p:28,s:[44,56],lb:"Batata-semente"},
+    pepino:{n:"Pepino",l:100,p:45,s:[0.045,0.068]},
+    frangos:{n:"Frangos",a:0.1,u:"frangos"},
+    suinos:{n:"Suínos",a:1,u:"porcos"},
+    caprinos:{n:"Caprinos",a:1.75,u:"cabras"}
+  };
+  function num(i){var v=parseFloat(String($(i).value).replace(",","."));return isFinite(v)?v:0}
+  function f(n){try{return Math.round(n).toLocaleString("pt-PT")}catch(e){return String(Math.round(n))}}
+  function fw(g){return g>=1000?(g/1000).toFixed(1).replace(".",",")+" kg":g<10?g.toFixed(1).replace(".",",")+" g":Math.round(g)+" g"}
+  function cult(){return C[$("c-cult").value]}
+  function setup(){
+    var c=cult(),an=!!c.a;
+    $("g-esp").hidden=an;$("g-ani").hidden=!an;
+    if(an)$("c-ani").value=String(c.a).replace(".",",");else{$("c-lin").value=c.l;$("c-pl").value=c.p}
+    $("c-out").hidden=true;$("c-man").hidden=true;
+  }
+  function modo(){var m=$("c-modo").value;$("g-ha").hidden=m!=="ha";$("g-m").hidden=m!=="m";$("g-m2").hidden=m!=="m2"}
+  $("c-cult").onchange=setup;$("c-modo").onchange=modo;setup();modo();
+  $("c-btn").onclick=function(){
+    var m=$("c-modo").value,area=m==="ha"?num("c-ha")*10000:m==="m"?num("c-comp")*num("c-larg"):num("c-m2");
+    var out=$("c-out"),c=cult(),k=$("c-cult").value;out.hidden=false;
+    if(!(area>0)){out.textContent="Escreva a área do terreno.";$("c-man").hidden=true;return}
+    var r=num("c-res");if(r<0||r>60)r=10;var util=area*(1-r/100),h;
+    h="<p>Área total: "+f(area)+" m²<br>Área útil (sem caminhos): "+f(util)+" m²</p>";
+    if(c.a){
+      var a=num("c-ani");if(!(a>0)){out.textContent="Escreva o espaço por animal.";return}
+      h="<b class=\"big\">"+f(util/a)+" "+c.u+"</b>"+h+"<p>Com "+String(a).replace(".",",")+" m² por animal.</p>";
+    }else{
+      var l=num("c-lin"),p=num("c-pl");if(!(l>0&&p>0)){out.textContent="Escreva os espaçamentos entre linhas e entre plantas.";return}
+      var pl=Math.floor(util/((l/100)*(p/100)));
+      h="<b class=\"big\">"+f(pl)+" plantas</b>"+h+"<p>Espaçamento: "+l+" cm entre linhas e "+p+" cm entre plantas ("+f(10000/((l/100)*(p/100)))+" plantas por hectare).</p>";
+      h+="<p>"+(c.lb||"Semente")+" aproximada: "+fw(pl*c.s[0])+" a "+fw(pl*c.s[1])+".</p>";
+      if(c.mu)h+="<p>Mudas a preparar no viveiro, com 15% de reserva: "+f(Math.ceil(pl*1.15))+".</p>";
+    }
+    out.innerHTML=h;$("c-man").hidden=false;$("c-man").textContent="Ver o manual de "+c.n.toLowerCase();
+    $("c-man").onclick=function(){ver("manual");openG(k)};
+  };
+})();
+
+(function(){
+  var b=$("mnu"),l=$("mnu-list");
+  function fecha(){l.hidden=true;b.setAttribute("aria-expanded","false")}
+  b.onclick=function(e){e.stopPropagation();l.hidden=!l.hidden;b.setAttribute("aria-expanded",String(!l.hidden))};
+  document.addEventListener("click",fecha);
+  l.querySelectorAll("button").forEach(function(x){x.onclick=function(){fecha();$("pg-"+x.getAttribute("data-pg")).hidden=false;document.documentElement.style.overflow="hidden"}});
+  document.querySelectorAll("[data-fechar]").forEach(function(x){x.onclick=function(){x.closest(".pg").hidden=true;document.documentElement.style.overflow=""}});
+  $("sup-zap").onclick=function(){window.open("https://wa.me/258869655239?text="+encodeURIComponent("Olá, preciso de suporte no AgroGuia."),"_blank")};
+})();
 </script>
 </body>
 </html>
