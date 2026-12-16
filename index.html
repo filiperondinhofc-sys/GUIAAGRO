@@ -4,57 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2e6b34">
+<meta name="theme-color" content="#173f26">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>AgroGuia</title>
 <meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho e feijão, manuais pagos de suínos, frangos e repolho, cadastro de usuários e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
 <style>
-:root{--bg:#f2f6ee;--fg:#1c2a1d;--muted:#5b6b5c;--card:#ffffff;--line:#d5dfd0;--green:#2e6b34;--green-fg:#ffffff;--tomato:#c8372d;--soft:#e4eedd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a13;--fg:#e8f0e4;--muted:#9fb09f;--card:#1b261c;--line:#2c3b2d;--green:#6fbf76;--green-fg:#0f1a10;--tomato:#ff7a6e;--soft:#223224}}
-:root[data-theme="dark"]{--bg:#121a13;--fg:#e8f0e4;--muted:#9fb09f;--card:#1b261c;--line:#2c3b2d;--green:#6fbf76;--green-fg:#0f1a10;--tomato:#ff7a6e;--soft:#223224}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f5f2ea;--fg:#1b2a1f;--muted:#5d6b5f;--card:#fffdf8;--line:#e2ddcf;--green:#1f5a34;--green-fg:#fff;--tomato:#c43a2a;--tomato-fg:#fff;--soft:#ece8da;--h1:#173f26;--h2:#2b6b3f;--shadow:0 1px 2px rgba(27,42,31,.06),0 10px 28px rgba(27,42,31,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1711;--fg:#ebf0e6;--muted:#9db09f;--card:#17221a;--line:#2a392c;--green:#6fbf76;--green-fg:#0d1a10;--tomato:#ff7f70;--tomato-fg:#2a0d09;--soft:#1f2d22;--h1:#0b1d12;--h2:#163a22;--shadow:none}}
+:root[data-theme="dark"]{--bg:#0f1711;--fg:#ebf0e6;--muted:#9db09f;--card:#17221a;--line:#2a392c;--green:#6fbf76;--green-fg:#0d1a10;--tomato:#ff7f70;--tomato-fg:#2a0d09;--soft:#1f2d22;--h1:#0b1d12;--h2:#163a22;--shadow:none}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--h1)}
+main{max-width:640px;margin:0 auto;padding:20px 18px 56px}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
-h1{font-size:1.9rem}
-h2{font-size:1.4rem;margin:28px 0 10px}
-h3{font-size:1.1rem;margin:0 0 6px}
+h2{font-size:1.4rem;margin:36px 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:1.1em;background:var(--tomato);border-radius:2px;flex:none}
+h3{font-size:1.15rem;margin:0 0 6px}
 p{margin:0 0 10px}
 .sub{color:var(--muted);margin-top:6px}
-nav{display:flex;gap:8px;margin:18px 0 6px}
-nav button{flex:1;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--green);color:var(--green-fg);border-color:var(--green)}
+.hero{margin:-20px -18px 0;padding:38px 24px 64px;background:radial-gradient(120% 90% at 92% 0%,rgba(255,255,255,.11),transparent 55%),linear-gradient(160deg,var(--h1),var(--h2));color:#f3f7ee;border-radius:0 0 30px 30px}
+.hero .logo{width:54px;height:54px;border-radius:17px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.7rem;margin-bottom:18px}
+.hero h1{font-size:2.4rem;letter-spacing:-.01em;color:#fff}
+.hero p{margin:10px 0 0;color:rgba(243,247,238,.86);max-width:32ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;margin:-30px 4px 6px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+nav button{flex:1;padding:12px 8px;border:0;background:transparent;color:var(--muted);border-radius:13px;font:inherit;font-weight:700;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--green);color:var(--green-fg)}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
-.crops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.crop{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;color:var(--muted)}
-.crop.on{border:2px solid var(--tomato);color:var(--fg);font-weight:700}
-.crop small{display:block;font-weight:400;color:var(--muted)}
-details{border:1px solid var(--line);background:var(--card);border-radius:10px;margin:8px 0;padding:0 14px}
-summary{cursor:pointer;padding:13px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between}
-summary::after{content:"+";color:var(--tomato);font-size:1.3rem;line-height:1}
-details[open] summary::after{content:"–"}
-details>div{padding-bottom:12px}
-ul{margin:0 0 10px;padding-left:20px}
-li{margin:4px 0}
-.note{background:var(--soft);border-left:4px solid var(--tomato);padding:10px 12px;border-radius:6px;margin:12px 0;font-size:.95rem}
-label{display:block;font-weight:600;margin:14px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
-textarea{min-height:120px;resize:vertical}
-.go{margin-top:18px;width:100%;padding:14px;border:0;border-radius:10px;background:var(--tomato);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.box{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;margin:14px 0}
-.out{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;margin-top:12px;font-size:.95rem}
-[hidden]{display:none}
-.price{font-weight:700;color:var(--tomato)}
+.crops{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 button.crop{font:inherit;text-align:left;cursor:pointer;width:100%}
+.crop{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 14px 13px;box-shadow:var(--shadow);color:var(--muted)}
+.crops .crop{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.25}
+.crop .em{font-size:1.8rem;line-height:1.15;margin-bottom:4px}
+.crop.on{color:var(--fg);font-weight:700}
+.crops .crop small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.8rem;font-weight:600;color:var(--muted)}
+.crop.on small{color:var(--green)}
+.crop[data-go] small{color:var(--tomato)}
+details{border:1px solid var(--line);background:var(--card);border-radius:16px;margin:10px 0;padding:0 16px;box-shadow:var(--shadow)}
+summary{cursor:pointer;padding:15px 0;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--tomato);display:grid;place-items:center;font:700 1.2rem/1 system-ui,sans-serif}
+details[open] summary::after{content:"–"}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details>div{padding-bottom:14px}
+ul{margin:0 0 10px;padding-left:20px}
 ol{margin:0 0 10px;padding-left:20px}
+li{margin:6px 0}
+.note{background:var(--soft);border-left:4px solid var(--tomato);padding:12px 14px;border-radius:10px;margin:14px 0;font-size:.95rem}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit}
+textarea{min-height:120px;resize:vertical}
+.go{margin-top:18px;width:100%;padding:15px;border:0;border-radius:13px;background:var(--tomato);color:var(--tomato-fg);font:inherit;font-weight:700;letter-spacing:.01em;cursor:pointer;box-shadow:var(--shadow)}
+.go:disabled{opacity:.6}
+.box{border:1px solid var(--line);border-left:4px solid var(--tomato);background:var(--card);border-radius:16px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.out{white-space:pre-wrap;background:var(--soft);padding:14px;border-radius:12px;margin-top:12px;font-size:.95rem}
+.price{font-weight:700;color:var(--tomato)}
 .lock{margin-top:14px}
-.reg{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
-.reg>div{max-width:520px;margin:0 auto}
-.reg .err{color:var(--tomato);font-weight:600;margin-top:10px}
-.reg small{display:block;color:var(--muted);margin-top:12px;font-size:.88rem}
+.reg{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--h1),var(--h2));overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
+.reg>div{max-width:520px;margin:4vh auto 0;background:var(--card);border-radius:22px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.reg h1{font-size:1.7rem;color:var(--green)}
+.reg .err{color:var(--tomato);font-weight:600;margin-top:12px}
+.reg small{display:block;color:var(--muted);margin-top:14px;font-size:.88rem}
 .hp{position:absolute;left:-9999px}
+[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){main>section:not([hidden]){animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
@@ -77,8 +91,7 @@ ol{margin:0 0 10px;padding-left:20px}
 <small>Seus dados são usados só para contato e assistência técnica do AgroGuia e não são vendidos nem partilhados.</small>
 </div></div>
 <main>
-<h1>AgroGuia</h1>
-<p class="sub">Manual agrícola e assistência técnica. Aprenda a produzir e peça ajuda quando precisar.</p>
+<header class="hero"><div class="logo">🍅</div><h1>AgroGuia</h1><p>Manual agrícola e assistência técnica para quem produz.</p></header>
 <nav role="tablist">
 <button role="tab" id="t-manual" aria-selected="true">Manual</button>
 <button role="tab" id="t-ajuda" aria-selected="false">Pedir assistência</button>
@@ -87,13 +100,13 @@ ol{margin:0 0 10px;padding-left:20px}
 <section id="manual">
 <h2>Culturas e animais</h2>
 <div class="crops">
-<div class="crop on">Tomate<small>Guia completo</small></div>
-<button class="crop on" data-id="guia-milho">Milho<small>Guia completo</small></button>
-<button class="crop on" data-id="guia-feijao">Feijão<small>Guia completo</small></button>
-<button class="crop on" data-go="repolho">Repolho<small>Manual pago, 250 MT</small></button>
-<button class="crop on" data-go="frangos">Frangos<small>Manual pago, 200 MT</small></button>
-<div class="crop">Cabras<small>Em breve</small></div>
-<button class="crop on" data-go="suinos">Suínos<small>Manual pago, 170 MT</small></button>
+<div class="crop on"><span class="em">🍅</span>Tomate<small>Guia completo</small></div>
+<button class="crop on" data-id="guia-milho"><span class="em">🌽</span>Milho<small>Guia completo</small></button>
+<button class="crop on" data-id="guia-feijao"><span class="em">🌱</span>Feijão<small>Guia completo</small></button>
+<button class="crop on" data-go="repolho"><span class="em">🥬</span>Repolho<small>Manual pago, 250 MT</small></button>
+<button class="crop on" data-go="frangos"><span class="em">🐔</span>Frangos<small>Manual pago, 200 MT</small></button>
+<div class="crop"><span class="em">🐐</span>Cabras<small>Em breve</small></div>
+<button class="crop on" data-go="suinos"><span class="em">🐖</span>Suínos<small>Manual pago, 170 MT</small></button>
 </div>
 
 <h2>Tomate: guia completo</h2>
