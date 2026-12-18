@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>AgroGuia</title>
-<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho, feijão, alface e caprinos, manuais pagos de suínos, frangos, repolho, batata-reno e pepino, desenhos ilustrados com medidas, fundo animado de área agrícola africana, calculadora de plantas por área, suporte por WhatsApp, termos e condições, cadastro de usuários e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
+<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho, feijão, alface e caprinos, manuais pagos de suínos, frangos, repolho, batata-reno e pepino, desenhos ilustrados com medidas, fundo animado de área agrícola africana, calculadora de plantas por área, suporte por WhatsApp, termos e condições, conta de usuário com login e senha e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
 <style>
 :root{--panel:rgba(255,252,244,.9);--sk1:#9fd3ec;--sk2:#ffe7b3;--sun:#ffb938;--hfar:#a7d49a;--hmid:#76b86f;--hnear:#4f9a4f;--fld:#5b8f3b;--tree:#3d4a2c;--bg:#f5f2ea;--fg:#1b2a1f;--muted:#5d6b5f;--card:#fffdf8;--line:#e2ddcf;--green:#1f5a34;--green-fg:#fff;--tomato:#c43a2a;--tomato-fg:#fff;--soft:#ece8da;--h1:#173f26;--h2:#2b6b3f;--shadow:0 1px 2px rgba(27,42,31,.06),0 10px 28px rgba(27,42,31,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:rgba(15,23,17,.88);--sk1:#0c1a33;--sk2:#2c3f63;--sun:#eae6c8;--hfar:#24442f;--hmid:#1d3826;--hnear:#162d1d;--fld:#10241a;--tree:#0a140d;--bg:#0f1711;--fg:#ebf0e6;--muted:#9db09f;--card:#17221a;--line:#2a392c;--green:#6fbf76;--green-fg:#0d1a10;--tomato:#ff7f70;--tomato-fg:#2a0d09;--soft:#1f2d22;--h1:#0b1d12;--h2:#163a22;--shadow:none}}
@@ -122,6 +122,12 @@ input,select,textarea{font-size:16px}
 .pg .t{font-size:.88rem;max-height:58vh;overflow:auto;margin-top:8px;padding-right:4px}
 .pg .t h3{margin:14px 0 3px;font-size:.98rem}
 .pg .t p{margin:0 0 6px}
+.seg{display:flex;gap:6px;margin:16px 0 2px;padding:5px;background:var(--soft);border-radius:14px}
+.seg button{flex:1;padding:10px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--green);color:var(--green-fg)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:12px 0 0}
+.chk input{width:auto}
+.mnu-user{padding:12px 16px;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -141,21 +147,25 @@ input,select,textarea{font-size:16px}
 <g transform="translate(9 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-0.0s"/></g><g transform="translate(53 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-2.3s"/></g><g transform="translate(98 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-1.7s"/></g><g transform="translate(142 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-1.0s"/></g><g transform="translate(187 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-0.3s"/></g><g transform="translate(231 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-2.7s"/></g><g transform="translate(276 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-2.0s"/></g><g transform="translate(320 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-1.3s"/></g><g transform="translate(364 640) scale(0.7)"><use class="pl" href="#pl" style="animation-delay:-0.7s"/></g><g transform="translate(25 690) scale(1.0)"><use class="pl" href="#pl" style="animation-delay:-1.0s"/></g><g transform="translate(75 690) scale(1.0)"><use class="pl" href="#pl" style="animation-delay:-0.3s"/></g><g transform="translate(125 690) scale(1.0)"><use class="pl" href="#pl" style="animation-delay:-2.7s"/></g><g transform="translate(175 690) scale(1.0)"><use class="pl" href="#pl" style="animation-delay:-2.0s"/></g><g transform="translate(225 690) scale(1.0)"><use class="pl" href="#pl" style="animation-delay:-1.3s"/></g><g transform="translate(275 690) scale(1.0)"><use class="pl" href="#pl" style="animation-delay:-0.7s"/></g><g transform="translate(325 690) scale(1.0)"><use class="pl" href="#pl" style="animation-delay:-0.0s"/></g><g transform="translate(375 690) scale(1.0)"><use class="pl" href="#pl" style="animation-delay:-2.3s"/></g><g transform="translate(11 745) scale(1.4)"><use class="pl" href="#pl" style="animation-delay:-2.0s"/></g><g transform="translate(69 745) scale(1.4)"><use class="pl" href="#pl" style="animation-delay:-1.3s"/></g><g transform="translate(126 745) scale(1.4)"><use class="pl" href="#pl" style="animation-delay:-0.7s"/></g><g transform="translate(183 745) scale(1.4)"><use class="pl" href="#pl" style="animation-delay:-0.0s"/></g><g transform="translate(240 745) scale(1.4)"><use class="pl" href="#pl" style="animation-delay:-2.3s"/></g><g transform="translate(297 745) scale(1.4)"><use class="pl" href="#pl" style="animation-delay:-1.7s"/></g><g transform="translate(354 745) scale(1.4)"><use class="pl" href="#pl" style="animation-delay:-1.0s"/></g><g transform="translate(33 800) scale(1.9)"><use class="pl" href="#pl" style="animation-delay:-0.0s"/></g><g transform="translate(100 800) scale(1.9)"><use class="pl" href="#pl" style="animation-delay:-2.3s"/></g><g transform="translate(167 800) scale(1.9)"><use class="pl" href="#pl" style="animation-delay:-1.7s"/></g><g transform="translate(233 800) scale(1.9)"><use class="pl" href="#pl" style="animation-delay:-1.0s"/></g><g transform="translate(300 800) scale(1.9)"><use class="pl" href="#pl" style="animation-delay:-0.3s"/></g><g transform="translate(367 800) scale(1.9)"><use class="pl" href="#pl" style="animation-delay:-2.7s"/></g></svg>
 <div class="reg" id="reg" hidden><div>
 <h1>Bem-vindo ao AgroGuia</h1>
-<p class="sub">Faça o seu cadastro para entrar. Leva menos de um minuto.</p>
-<label for="r-nome">Nome completo</label>
-<input id="r-nome" autocomplete="name">
-<label for="r-zap">Número de WhatsApp</label>
-<input id="r-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="84 000 0000">
-<label for="r-local">Distrito ou localidade</label>
-<input id="r-local" placeholder="Ex.: Lichinga">
-<label for="r-prod">O que você produz?</label>
-<select id="r-prod">
-<option>Culturas (plantas)</option><option>Animais</option><option>Culturas e animais</option><option>Ainda não produzo, quero aprender</option>
-</select>
-<input type="checkbox" id="r-bot" class="hp" tabindex="-1" autocomplete="off">
-<button class="go" id="r-ok">Entrar</button>
-<div class="err" id="r-err" role="alert"></div>
-<small>Seus dados são usados só para contato e assistência técnica do AgroGuia e não são vendidos nem partilhados.</small>
+<p class="sub">Entre com o seu número de WhatsApp e a sua senha.</p>
+<div class="seg"><button id="a-tl" aria-selected="true">Entrar</button><button id="a-tc" aria-selected="false">Criar conta</button></div>
+<div id="a-nome-g" hidden><label for="a-nome">Nome completo</label><input id="a-nome" autocomplete="name"></div>
+<label for="a-zap">Número de WhatsApp</label>
+<input id="a-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="84 000 0000">
+<div id="a-cad" hidden>
+<label for="a-local">Distrito ou localidade</label>
+<input id="a-local" placeholder="Ex.: Lichinga">
+<label for="a-prod">O que você produz?</label>
+<select id="a-prod"><option>Culturas (plantas)</option><option>Animais</option><option>Culturas e animais</option><option>Ainda não produzo, quero aprender</option></select>
+</div>
+<label for="a-sen">Senha</label>
+<input id="a-sen" type="password" autocomplete="current-password" placeholder="Pelo menos 6 caracteres">
+<div id="a-conf-g" hidden><label for="a-conf">Repita a senha</label><input id="a-conf" type="password" autocomplete="new-password"></div>
+<label class="chk"><input type="checkbox" id="a-ver"> Mostrar senha</label>
+<button class="go" id="a-ok">Entrar</button>
+<div class="err" id="a-err" role="alert"></div>
+<button class="back" id="a-esq" style="width:100%">Esqueci a senha</button>
+<small>Ao criar a conta você aceita os Termos e condições (menu ⋮ do app). Seus dados são usados só para contato e assistência.</small>
 </div></div>
 <div class="reg pg" id="pg-sup" hidden><div>
 <h1>Suporte</h1>
@@ -175,14 +185,14 @@ input,select,textarea{font-size:16px}
 <h3>4. Assistência técnica</h3><p>O atendimento online (chamada ou mensagem) e a visita ao campo são pagos e começam depois da confirmação do pagamento. A visita ao campo só é feita na região de Lichinga. O cliente deve dar informações verdadeiras sobre o problema e combinar dia e hora.</p>
 <h3>5. Respeito</h3><p>O atendimento deve ser feito com respeito dos dois lados. Insultos, ameaças, assédio ou pressão indevida levam ao fim do atendimento, sem devolução do valor pago.</p>
 <h3>6. Limites das orientações</h3><p>Os manuais e a assistência são orientações técnicas de caráter educativo. O resultado depende do clima, do solo, do manejo e de outros fatores, por isso não garantimos produção nem lucro. Em caso de doença grave ou suspeita de peste, procure também o serviço de pecuária ou agricultura do distrito. Para produtos de controle e vacinas, siga sempre o rótulo e a orientação de um técnico.</p>
-<h3>7. Cadastro e dados</h3><p>Pedimos nome, WhatsApp, localidade e o que você produz, só para contato e assistência. Não vendemos nem partilhamos esses dados com terceiros. Eles são enviados ao nosso e-mail por um serviço de formulários.</p>
+<h3>7. Cadastro e dados</h3><p>Para criar a conta pedimos nome, WhatsApp, localidade, o que você produz e uma senha. Os dados servem para contato e assistência. A senha é guardada de forma protegida por um serviço de contas, e nós não conseguimos lê-la. Se a esquecer, peça a redefinição pelo Suporte. Não vendemos nem partilhamos os seus dados com terceiros. Uma cópia do cadastro, sem a senha, é enviada ao nosso e-mail por um serviço de formulários.</p>
 <h3>8. Alterações</h3><p>Podemos atualizar o app, os conteúdos, os preços e estes termos. Continuar a usar o app depois disso significa aceitar a nova versão.</p>
 <h3>9. Contato</h3><p>Dúvidas: menu ⋮, Suporte, ou WhatsApp 86 96 55 239.</p>
 </div>
 <button class="back" data-fechar style="width:100%">Fechar</button>
 </div></div>
 <main>
-<header class="hero"><div class="logo">🍅</div><h1>AgroGuia</h1><p>Manual agrícola e assistência técnica para quem produz.</p><button class="kebab" id="mnu" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu" id="mnu-list" hidden><button data-pg="sup">Suporte</button><button data-pg="ter">Termos e condições</button></div></header>
+<header class="hero"><div class="logo">🍅</div><h1>AgroGuia</h1><p>Manual agrícola e assistência técnica para quem produz.</p><button class="kebab" id="mnu" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu" id="mnu-list" hidden><div class="mnu-user" id="mnu-user" hidden></div><button data-pg="sup">Suporte</button><button data-pg="ter">Termos e condições</button><button id="mnu-sair" hidden>Sair</button></div></header>
 <nav role="tablist">
 <button role="tab" id="t-manual" aria-selected="true">Manual</button>
 <button role="tab" id="t-calc" aria-selected="false">Calculadora</button>
@@ -326,7 +336,7 @@ input,select,textarea{font-size:16px}
 </ul></div></details><details><summary>8. Contas</summary><div><ul>
 <li>Anote semente, mão de obra, transporte e colheita. O feijão seco costuma ter bom preço quando guardado até a entressafra.</li>
 </ul></div></details><details><summary>9. Quantidades e calendário</summary><div><ul><li>Por 1 000 m², com 40 a 50 cm entre linhas e 10 cm entre covas, conte com cerca de 5 a 10 kg de semente, conforme o tamanho do grão.</li><li>Calendário de referência: germina em 5 a 8 dias, floresce aos 35 a 45 dias, vagens formadas aos 55 a 70 dias, colheita aos 80 a 100 dias nas variedades de arbusto. As de trepador demoram mais.</li></ul></div></details><details><summary>10. Erros comuns</summary><div><ul><li>Semear em solo encharcado: a semente apodrece antes de nascer.</li><li>Usar semente velha, manchada ou furada.</li><li>Mexer nas plantas molhadas, que espalha doenças.</li><li>Colher tarde demais: as vagens abrem e o grão se perde no campo.</li><li>Guardar o grão sem estar bem seco.</li></ul></div></details></div>
-<div class="guide" id="g-alface" hidden><button class="back" data-back>← Voltar aos manuais</button><h2>Alface: guia completo</h2><figure class="fig"><svg viewBox="0 0 320 212" role="img" aria-label="Alface: espaçamento visto de cima"><rect x="10" y="10" width="300" height="150" rx="12" fill="#7a4e2d"/><line x1="70" y1="18" x2="70" y2="152" stroke="#5a3820" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="40" r="12" fill="#7fd35a"/><circle cx="67" cy="37" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="74" cy="43" r="3" fill="#c8f08f"/><circle cx="70" cy="85" r="12" fill="#7fd35a"/><circle cx="67" cy="82" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="74" cy="88" r="3" fill="#c8f08f"/><circle cx="70" cy="130" r="12" fill="#7fd35a"/><circle cx="67" cy="127" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="74" cy="133" r="3" fill="#c8f08f"/><line x1="160" y1="18" x2="160" y2="152" stroke="#5a3820" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="40" r="12" fill="#7fd35a"/><circle cx="157" cy="37" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="164" cy="43" r="3" fill="#c8f08f"/><circle cx="160" cy="85" r="12" fill="#7fd35a"/><circle cx="157" cy="82" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="164" cy="88" r="3" fill="#c8f08f"/><circle cx="160" cy="130" r="12" fill="#7fd35a"/><circle cx="157" cy="127" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="164" cy="133" r="3" fill="#c8f08f"/><line x1="250" y1="18" x2="250" y2="152" stroke="#5a3820" stroke-width="6" stroke-linecap="round"/><circle cx="250" cy="40" r="12" fill="#7fd35a"/><circle cx="247" cy="37" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="254" cy="43" r="3" fill="#c8f08f"/><circle cx="250" cy="85" r="12" fill="#7fd35a"/><circle cx="247" cy="82" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="254" cy="88" r="3" fill="#c8f08f"/><circle cx="250" cy="130" r="12" fill="#7fd35a"/><circle cx="247" cy="127" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="254" cy="133" r="3" fill="#c8f08f"/><g stroke="#ffe9a8" stroke-width="2"><path d="M40 40V85M34 40H46M34 85H46"/></g><text x="24" y="63" transform="rotate(-90 24 63)" text-anchor="middle" fill="#ffe9a8" font-size="11">25 a 30 cm</text><g style="stroke:var(--fg)" stroke-width="2"><path d="M70 170H160M70 164V176M160 164V176"/></g><text x="160" y="190" text-anchor="middle" style="fill:var(--fg)">Entre linhas: 25 a 30 cm</text><text x="160" y="208" text-anchor="middle" style="fill:var(--fg)">Entre plantas: 25 a 30 cm</text></svg><figcaption>Alface: espaçamento visto de cima</figcaption></figure><details open><summary>1. Clima, solo e época</summary><div><ul><li>Prefere clima fresco (15 a 20 °C). Com calor forte, a alface sobe (pendoa) e fica amarga.</li><li>Solo solto, fértil, rico em composto e que escoa bem.</li><li>Na época quente, plante com sombra parcial e regue mais.</li></ul></div></details><details><summary>2. Viveiro e transplante</summary><div><ul><li>Semeie em canteiro, em linhas, com as sementes quase à superfície (cerca de 0,5 cm). Regue com cuidado.</li><li>As mudas ficam prontas em 3 a 4 semanas, com 4 folhas.</li><li>Transplante ao fim da tarde, com 25 a 30 cm entre plantas e entre linhas. Não enterre o coração da planta.</li></ul></div></details><details><summary>3. Rega e adubação</summary><div><ul><li>Rega leve e frequente, de manhã, na base da planta. A alface tem raízes curtas e seca rápido.</li><li>Misture composto antes do transplante. Adubo de cobertura 2 semanas depois, em dose leve, com orientação técnica.</li><li>Cobertura de palha segura a humidade e mantém as folhas limpas.</li></ul></div></details><details><summary>4. Pragas e doenças</summary><div><ul><li>Lesmas e caracóis comem as folhas à noite. Cate à mão e mantenha o canteiro limpo.</li><li>Pulgões e lagartas: veja a parte de baixo das folhas.</li><li>Podridão e míldio aparecem com água nas folhas e plantas amontoadas. Regue de manhã e dê espaço.</li></ul></div></details><details><summary>5. Colheita e venda</summary><div><ul><li>Colha 4 a 8 semanas depois do transplante, de manhã cedo, cortando na base.</li><li>Lave com água limpa, guarde à sombra e venda no mesmo dia, porque murcha rápido.</li><li>Plante um canteiro novo a cada 2 semanas para ter alface o tempo todo.</li></ul></div></details><details><summary>6. Quantidades e calendário</summary><div><ul><li>Para 100 m², com 25 × 25 cm, cabem cerca de 160 plantas. Uma pitada de semente (cerca de 1 g) é suficiente.</li><li>Da sementeira à colheita são cerca de 45 a 70 dias, conforme a época e a variedade.</li></ul></div></details><details><summary>7. Erros comuns</summary><div><ul><li>Plantar na época de calor forte: a alface sobe e fica amarga.</li><li>Enterrar o coração da planta no transplante.</li><li>Molhar as folhas ao fim da tarde.</li><li>Adubo azotado em excesso deixa a folha mole e pouco durável.</li><li>Esperar demais para colher: fica amarga e dura.</li></ul></div></details></div>
+<div class="guide" id="g-alface" hidden><button class="back" data-back>← Voltar aos manuais</button><h2>Alface: guia completo</h2><figure class="fig"><svg viewBox="0 0 320 212" role="img" aria-label="Alface: espaçamento visto de cima"><rect x="10" y="10" width="300" height="150" rx="12" fill="#7a4e2d"/><line x1="70" y1="18" x2="70" y2="152" stroke="#5a3820" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="40" r="12" fill="#7fd35a"/><circle cx="67" cy="37" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="74" cy="43" r="3" fill="#c8f08f"/><circle cx="70" cy="85" r="12" fill="#7fd35a"/><circle cx="67" cy="82" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="74" cy="88" r="3" fill="#c8f08f"/><circle cx="70" cy="130" r="12" fill="#7fd35a"/><circle cx="67" cy="127" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="74" cy="133" r="3" fill="#c8f08f"/><line x1="160" y1="18" x2="160" y2="152" stroke="#5a3820" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="40" r="12" fill="#7fd35a"/><circle cx="157" cy="37" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="164" cy="43" r="3" fill="#c8f08f"/><circle cx="160" cy="85" r="12" fill="#7fd35a"/><circle cx="157" cy="82" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="164" cy="88" r="3" fill="#c8f08f"/><circle cx="160" cy="130" r="12" fill="#7fd35a"/><circle cx="157" cy="127" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="164" cy="133" r="3" fill="#c8f08f"/><line x1="250" y1="18" x2="250" y2="152" stroke="#5a3820" stroke-width="6" stroke-linecap="round"/><circle cx="250" cy="40" r="12" fill="#7fd35a"/><circle cx="247" cy="37" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="254" cy="43" r="3" fill="#c8f08f"/><circle cx="250" cy="85" r="12" fill="#7fd35a"/><circle cx="247" cy="82" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="254" cy="88" r="3" fill="#c8f08f"/><circle cx="250" cy="130" r="12" fill="#7fd35a"/><circle cx="247" cy="127" r="5.4" fill="#9be88a" opacity=".75"/><circle cx="254" cy="133" r="3" fill="#c8f08f"/><g stroke="#ffe9a8" stroke-width="2"><path d="M40 40V85M34 40H46M34 85H46"/></g><text x="24" y="63" transform="rotate(-90 24 63)" text-anchor="middle" fill="#ffe9a8" font-size="11">25 a 30 cm</text><g style="stroke:var(--fg)" stroke-width="2"><path d="M70 170H160M70 164V176M160 164V176"/></g><text x="160" y="190" text-anchor="middle" style="fill:var(--fg)">Entre linhas: 25 a 30 cm</text><text x="160" y="208" text-anchor="middle" style="fill:var(--fg)">Entre plantas: 25 a 30 cm</text></svg><figcaption>Alface: espaçamento visto de cima</figcaption></figure><details open><summary>1. Clima, solo e época</summary><div><ul><li>Prefere clima fresco (15 a 20 °C). Com calor forte, a alface sobe (pendoa) e fica amarga.</li><li>Solo solto, fértil, rico em composto e que escoa bem.</li><li>Na época quente, plante com sombra parcial e regue mais.</li></ul></div></details><details><summary>2. Viveiro e transplante</summary><div><ul><li>Semeie em canteiro, em linhas, com as sementes quase à superfície (cerca de 0,5 cm). Regue com cuidado.</li><li>As mudas ficam prontas em 3 a 4 semanas, com 4 folhas.</li><li>Transplante ao fim da tarde, com 25 a 30 cm entre plantas e entre linhas. Não enterre o coração da planta.</li></ul></div></details><details><summary>3. Rega e adubação</summary><div><ul><li>Rega leve e frequente, de manhã, na base da planta. A alface tem raízes curtas e seca rápido.</li><li>Misture composto antes do transplante. Adubo de cobertura 2 semanas depois, em dose leve, com orientação técnica.</li><li>Cobertura de palha segura a humidade e mantém as folhas limpas.</li></ul></div></details><details><summary>4. Pragas e doenças</summary><div><ul><li>Lesmas e caracóis comem as folhas à noite. Cate à mão e mantenha o canteiro limpo.</li><li>Pulgões e lagartas: veja a parte de baixo das folhas.</li><li>Podridão e míldio aparecem com água nas folhas e plantas amontoadas. Regue de manhã e dê espaço.</li></ul></div></details><details><summary>5. Colheita e venda</summary><div><ul><li>Colha 4 a 8 semanas depois do transplante, de manhã cedo, cortando na base.</li><li>Lave com água limpa, guarde à sombra e venda no mesmo dia, porque murcha rápido.</li><li>Plante um canteiro novo a cada 2 semanas para ter alface o tempo todo.</li></ul></div></details><details><summary>6. Quantidades e calendário</summary><div><ul><li>Para 100 m², com 25 × 25 cm, cada planta ocupa 0,0625 m², então cabem cerca de 1 600 plantas. Conte com 2 a 3 g de semente, já contando perdas no viveiro.</li><li>Da sementeira à colheita são cerca de 45 a 70 dias, conforme a época e a variedade.</li></ul></div></details><details><summary>7. Erros comuns</summary><div><ul><li>Plantar na época de calor forte: a alface sobe e fica amarga.</li><li>Enterrar o coração da planta no transplante.</li><li>Molhar as folhas ao fim da tarde.</li><li>Adubo azotado em excesso deixa a folha mole e pouco durável.</li><li>Esperar demais para colher: fica amarga e dura.</li></ul></div></details></div>
 <div class="guide" id="g-caprinos" hidden><button class="back" data-back>← Voltar aos manuais</button><h2>Caprinos: guia completo</h2><details open><summary>1. Escolha dos animais</summary><div><ul><li>A cabra local é rústica e resistente. Cruzamentos com raças de carne (como a Boer) crescem mais rápido, mas exigem mais cuidado.</li><li>Compre animais ativos, de pelo liso, olhos limpos e sem diarreia.</li><li>Um bode serve para cerca de 20 cabras. Comece pequeno e aprenda antes de crescer.</li></ul></div></details><details><summary>2. Abrigo (cabril)</summary><div><ul><li>O piso deve ser elevado do chão (estrado de ripas ou varas), seco e fácil de limpar. Cabra não gosta de chão molhado.</li><li>Telhado de capim ou chapa, boa ventilação e proteção contra vento frio.</li><li>Espaço: cerca de 1,5 a 2 m² por cabra adulta, mais um cercado para andarem e pastarem.</li></ul></div></details><details><summary>3. Alimentação</summary><div><ul><li>Cabra gosta de folhas de arbustos e árvores, capim e leguminosas. Deixe pastar e ofereça ramos.</li><li>Dê sal mineral e água limpa sempre. Fêmeas gestantes e com cabritos precisam de reforço de ração.</li><li>Mude a alimentação aos poucos e afaste plantas venenosas do pasto.</li></ul></div></details><details><summary>4. Reprodução</summary><div><ul><li>A primeira cobrição pode ser aos 8 a 12 meses, quando a cabra está forte (cerca de 25 a 30 kg).</li><li>O cio se repete a cada 21 dias e a gestação dura cerca de 5 meses (150 dias).</li><li>Nascem 1 a 3 cabritos. Eles precisam mamar o primeiro leite nas primeiras horas e podem ser desmamados aos 3 a 4 meses.</li></ul></div></details><details><summary>5. Saúde</summary><div><ul><li>Vermes são o maior problema. Puxe a pálpebra de baixo: se estiver branca ou muito pálida, a cabra está anémica e precisa de tratamento. Peça orientação ao técnico.</li><li>Apare os cascos a cada 2 a 3 meses para evitar que a cabra manque.</li><li>Vacine conforme as indicações do serviço de pecuária do distrito, principalmente contra a peste dos pequenos ruminantes.</li><li>Isole animais doentes (tosse, diarreia, febre) e avise o técnico.</li></ul></div></details><details><summary>6. Venda e contas</summary><div><ul><li>Com boa alimentação, o cabrito chega ao peso de venda por volta de 8 a 12 meses.</li><li>Anote custos (alimento, remédios, vacinas) e vendas, para saber o lucro por cabra.</li></ul></div></details><details><summary>7. Cuidados com os cabritos</summary><div><ul><li>Logo ao nascer, limpe o nariz e a boca, e confira se mamou o primeiro leite em poucas horas.</li><li>Desinfete o umbigo com iodo ou o produto indicado pelo técnico.</li><li>Mantenha o cabrito seco, abrigado do frio e do vento, principalmente nos primeiros dias.</li><li>Marque os animais (brinco ou corte na orelha) para anotar datas de nascimento, vacinas e pesos.</li></ul></div></details><details><summary>8. Erros comuns</summary><div><ul><li>Chão molhado e sujo no cabril: causa doença nos cascos e nos pulmões.</li><li>Muitos animais num espaço pequeno.</li><li>Deixar o bode sempre com as cabras: os partos ficam fora de controle e aumenta o parentesco entre os animais. Separe-os fora da época de cobrição.</li><li>Desparasitar sem necessidade ou com dose errada. Confirme com o técnico.</li><li>Pasto sem sombra e sem água limpa.</li></ul></div></details></div>
 <div class="guide" id="g-frangos" hidden><button class="back" data-back>← Voltar aos manuais</button><div class="box" id="pago-frangos">
 <h3>Manual de criação de frangos</h3>
@@ -516,28 +526,6 @@ Object.keys(MANUAIS).forEach(function(k){
 });
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 
-(function(){
-  var KEY="e310a9de-f3ee-47a2-914a-9148fbbf890c",LS="agroguia_cadastro";
-  var reg=$("reg"),err=$("r-err"),ok=$("r-ok");
-  function feito(){try{return !!localStorage.getItem(LS)}catch(e){return false}}
-  if(!feito()){reg.hidden=false;document.documentElement.style.overflow="hidden"}
-  ok.onclick=function(){
-    var nome=$("r-nome").value.trim(),zap=$("r-zap").value.trim(),loc=$("r-local").value.trim();
-    err.textContent="";
-    if(nome.length<3){err.textContent="Escreva o seu nome completo.";return}
-    if(zap.replace(/\D/g,"").length<9){err.textContent="Escreva um número de WhatsApp válido, com pelo menos 9 dígitos.";return}
-    if(!loc){err.textContent="Escreva o seu distrito ou localidade.";return}
-    ok.disabled=true;ok.textContent="Enviando...";
-    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-      body:JSON.stringify({access_key:KEY,subject:"Novo cadastro no AgroGuia",from_name:"AgroGuia",name:nome,whatsapp:zap,local:loc,producao:$("r-prod").value,botcheck:$("r-bot").checked})})
-    .then(function(r){return r.json()})
-    .then(function(d){
-      if(d&&d.success){try{localStorage.setItem(LS,"1")}catch(e){}reg.hidden=true;document.documentElement.style.overflow=""}
-      else{throw new Error("fail")}
-    })
-    .catch(function(){err.textContent="Não foi possível enviar. Verifique a internet e tente de novo.";ok.disabled=false;ok.textContent="Entrar"});
-  };
-})();
 
 function showG(id){document.querySelectorAll(".guide").forEach(function(g){g.hidden=g.id!==id});$("home").hidden=!!id;window.scrollTo(0,0)}
 function openG(k){showG("g-"+k);try{history.pushState({g:k},"","#"+k)}catch(e){}}
@@ -553,7 +541,7 @@ $("regiao").onchange=function(){$("regiao-o").hidden=this.value!=="Outra"};
     tomate:{n:"Tomate",l:100,p:45,s:[0.005,0.01],mu:1},
     milho:{n:"Milho",l:75,p:25,s:[0.38,0.47]},
     feijao:{n:"Feijão",l:45,p:10,s:[0.2,0.4]},
-    alface:{n:"Alface",l:28,p:28,s:[0.005,0.01],mu:1},
+    alface:{n:"Alface",l:28,p:28,s:[0.0012,0.002],mu:1},
     repolho:{n:"Repolho",l:60,p:45,s:[0.004,0.0055],mu:1},
     batata:{n:"Batata-reno",l:80,p:28,s:[44,56],lb:"Batata-semente"},
     pepino:{n:"Pepino",l:100,p:45,s:[0.045,0.068]},
@@ -599,9 +587,72 @@ $("regiao").onchange=function(){$("regiao-o").hidden=this.value!=="Outra"};
   function fecha(){l.hidden=true;b.setAttribute("aria-expanded","false")}
   b.onclick=function(e){e.stopPropagation();l.hidden=!l.hidden;b.setAttribute("aria-expanded",String(!l.hidden))};
   document.addEventListener("click",fecha);
-  l.querySelectorAll("button").forEach(function(x){x.onclick=function(){fecha();$("pg-"+x.getAttribute("data-pg")).hidden=false;document.documentElement.style.overflow="hidden"}});
+  l.querySelectorAll("button[data-pg]").forEach(function(x){x.onclick=function(){fecha();$("pg-"+x.getAttribute("data-pg")).hidden=false;document.documentElement.style.overflow="hidden"}});
   document.querySelectorAll("[data-fechar]").forEach(function(x){x.onclick=function(){x.closest(".pg").hidden=true;document.documentElement.style.overflow=""}});
   $("sup-zap").onclick=function(){window.open("https://wa.me/258869655239?text="+encodeURIComponent("Olá, preciso de suporte no AgroGuia."),"_blank")};
+})();
+
+(function(){
+  var U="https://bzgaaoevjlexzeqrwgqr.supabase.co",K="sb_publishable_UnNRSsWFe8N7et8YxSmtxw_FUmIBZV0",WK="e310a9de-f3ee-47a2-914a-9148fbbf890c",LS="agroguia_sessao";
+  var reg=$("reg"),err=$("a-err"),ok=$("a-ok"),modo="entrar";
+  function api(path,body,tok){
+    var h={"Content-Type":"application/json",apikey:K};if(tok)h.Authorization="Bearer "+tok;
+    return fetch(U+path,{method:"POST",headers:h,body:JSON.stringify(body||{})}).then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}return{s:r.status,j:j}})});
+  }
+  function ler(){try{return JSON.parse(localStorage.getItem(LS)||"null")}catch(e){return null}}
+  function gravar(x){try{if(x)localStorage.setItem(LS,JSON.stringify(x));else localStorage.removeItem(LS)}catch(e){}}
+  function sessao(j){var m=(j.user&&j.user.user_metadata)||{};return{a:j.access_token,r:j.refresh_token,e:Date.now()+(j.expires_in||3600)*1000,n:m.nome||""}}
+  function mostrar(on){
+    reg.hidden=!on;document.documentElement.style.overflow=on?"hidden":"";
+    var x=ler(),u=$("mnu-user");$("mnu-sair").hidden=on||!x;u.hidden=on||!x;u.textContent=x&&x.n?"Olá, "+x.n.split(" ")[0]:"";
+  }
+  function setModo(m){
+    modo=m;var c=m==="criar";
+    $("a-tl").setAttribute("aria-selected",String(!c));$("a-tc").setAttribute("aria-selected",String(c));
+    $("a-nome-g").hidden=!c;$("a-cad").hidden=!c;$("a-conf-g").hidden=!c;$("a-esq").hidden=c;
+    ok.textContent=c?"Criar conta":"Entrar";$("a-sen").autocomplete=c?"new-password":"current-password";err.textContent="";
+  }
+  $("a-tl").onclick=function(){setModo("entrar")};
+  $("a-tc").onclick=function(){setModo("criar")};
+  $("a-ver").onchange=function(){var t=this.checked?"text":"password";$("a-sen").type=t;$("a-conf").type=t};
+  function numero(){var d=$("a-zap").value.replace(/\D/g,"");if(d.length===12&&d.slice(0,3)==="258")d=d.slice(3);return /^8\d{8}$/.test(d)?d:""}
+  function mail(d){return "agroguia."+d+"@gmail.com"}
+  $("a-esq").onclick=function(){var d=numero();window.open("https://wa.me/258869655239?text="+encodeURIComponent("Olá, esqueci a senha do AgroGuia."+(d?" Meu número: "+d+".":"")),"_blank")};
+  function avisar(m){try{fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WK,subject:"Nova conta no AgroGuia",from_name:"AgroGuia",name:m.nome,whatsapp:m.whatsapp,local:m.local,producao:m.producao})}).catch(function(){})}catch(e){}}
+  ok.onclick=function(){
+    err.textContent="";var d=numero(),sen=$("a-sen").value,c=modo==="criar",meta;
+    if(!d){err.textContent="Escreva um número de WhatsApp válido, com 9 dígitos (ex.: 84 000 0000).";return}
+    if(sen.length<6){err.textContent="A senha precisa ter pelo menos 6 caracteres.";return}
+    if(c){
+      var nome=$("a-nome").value.trim(),loc=$("a-local").value.trim();
+      if(nome.length<3){err.textContent="Escreva o seu nome completo.";return}
+      if(!loc){err.textContent="Escreva o seu distrito ou localidade.";return}
+      if(sen!==$("a-conf").value){err.textContent="As senhas não são iguais.";return}
+      meta={nome:nome,whatsapp:"+258"+d,local:loc,producao:$("a-prod").value};
+    }
+    ok.disabled=true;ok.textContent="Aguarde...";
+    var p=c?api("/auth/v1/signup",{email:mail(d),password:sen,data:meta}):api("/auth/v1/token?grant_type=password",{email:mail(d),password:sen});
+    p.then(function(r){
+      if(r.s>=200&&r.s<300&&r.j.access_token){gravar(sessao(r.j));if(c)avisar(meta);$("a-sen").value="";$("a-conf").value="";mostrar(false);return}
+      var cod=r.j.error_code||r.j.code||"",msg=String(r.j.msg||r.j.error_description||r.j.message||"");
+      if(r.s>=200&&r.s<300)err.textContent="Conta criada, mas o servidor ainda exige confirmação por e-mail. Avise o Suporte.";
+      else if(cod==="user_already_exists"||/already registered/i.test(msg))err.textContent="Este número já tem conta. Toque em Entrar.";
+      else if(cod==="invalid_credentials"||/invalid login/i.test(msg))err.textContent="Número ou senha incorretos. Se esqueceu a senha, toque em Esqueci a senha.";
+      else if(cod==="weak_password")err.textContent="Senha fraca. Use pelo menos 6 caracteres, de preferência com letras e números.";
+      else if(r.s===429)err.textContent="Muitas tentativas. Espere um pouco e tente de novo.";
+      else err.textContent="Não foi possível continuar ("+(cod||r.s)+"). Tente de novo ou fale com o Suporte.";
+    }).catch(function(){err.textContent="Sem internet. Conecte-se e tente de novo."}).then(function(){ok.disabled=false;ok.textContent=modo==="criar"?"Criar conta":"Entrar"});
+  };
+  $("mnu-sair").onclick=function(){var x=ler();if(x&&x.a)api("/auth/v1/logout",{},x.a).catch(function(){});gravar(null);setModo("entrar");mostrar(true)};
+  function renova(x){
+    if(!x.r||Date.now()<x.e-60000)return;
+    api("/auth/v1/token?grant_type=refresh_token",{refresh_token:x.r}).then(function(r){
+      if(r.s>=200&&r.s<300&&r.j.access_token){var n=sessao(r.j);if(!n.n)n.n=x.n;gravar(n)}
+      else if(r.s===400||r.s===401){gravar(null);setModo("entrar");mostrar(true)}
+    }).catch(function(){});
+  }
+  var s0=ler();
+  if(s0&&s0.r){mostrar(false);renova(s0)}else{setModo("entrar");mostrar(true)}
 })();
 </script>
 </body>
