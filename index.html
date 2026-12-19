@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>AgroGuia</title>
-<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho, feijão, alface e caprinos, manuais pagos de suínos, frangos, repolho, batata-reno e pepino, desenhos ilustrados com medidas, fundo animado de área agrícola africana, calculadora de plantas por área, calendário agrícola por província (Niassa, Nampula, Sofala e Maputo) com alertas e registo de atividades da machamba, suporte por WhatsApp, termos e condições, conta de usuário com login e senha e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
+<meta name="claude:search" content="Aplicativo web em português que funciona como manual de produção agrícola e pecuária, com o guia completo do tomate, milho, feijão, alface e caprinos, manuais pagos de suínos, frangos, repolho, batata-reno e pepino, desenhos ilustrados com medidas, fundo animado de área agrícola africana, calendário agrícola por província (Niassa, Nampula, Sofala e Maputo), calculadora de plantas por área, suporte por WhatsApp, termos e condições, conta de usuário com login e senha e um formulário para pedir assistência técnica por WhatsApp. Feito para agricultores em Moçambique, leve e pensado para telemóvel. Semelhante a um guia de culturas com consultoria agrícola.">
 <style>
 :root{--panel:rgba(255,252,244,.9);--sk1:#9fd3ec;--sk2:#ffe7b3;--sun:#ffb938;--hfar:#a7d49a;--hmid:#76b86f;--hnear:#4f9a4f;--fld:#5b8f3b;--tree:#3d4a2c;--bg:#f5f2ea;--fg:#1b2a1f;--muted:#5d6b5f;--card:#fffdf8;--line:#e2ddcf;--green:#1f5a34;--green-fg:#fff;--tomato:#c43a2a;--tomato-fg:#fff;--soft:#ece8da;--h1:#173f26;--h2:#2b6b3f;--shadow:0 1px 2px rgba(27,42,31,.06),0 10px 28px rgba(27,42,31,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:rgba(15,23,17,.88);--sk1:#0c1a33;--sk2:#2c3f63;--sun:#eae6c8;--hfar:#24442f;--hmid:#1d3826;--hnear:#162d1d;--fld:#10241a;--tree:#0a140d;--bg:#0f1711;--fg:#ebf0e6;--muted:#9db09f;--card:#17221a;--line:#2a392c;--green:#6fbf76;--green-fg:#0d1a10;--tomato:#ff7f70;--tomato-fg:#2a0d09;--soft:#1f2d22;--h1:#0b1d12;--h2:#163a22;--shadow:none}}
@@ -128,23 +128,35 @@ input,select,textarea{font-size:16px}
 .chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:12px 0 0}
 .chk input{width:auto}
 .mnu-user{padding:12px 16px;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--line)}
-nav button{padding:12px 2px;font-size:.84rem}
-.cl-sea{display:flex;gap:8px;margin-top:10px;font-size:.86rem}
-.cl-sea span{flex:1;background:var(--soft);border-radius:12px;padding:8px 10px}
-#cl-seg button{font-size:.8rem;padding:10px 2px}
-.cl-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-.cl-g button{padding:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
-.cl-g button.on{background:var(--green);color:var(--green-fg);border-color:var(--green)}
-.cl-it{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-.cl-it:last-child{border-bottom:0}
-.cl-ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.3rem;flex:none}
-.cl-it small{color:var(--muted)}
-.cl-tag{margin-left:auto;font-size:.74rem;font-weight:700;padding:5px 10px;border-radius:99px;white-space:nowrap;color:var(--fg)}
-.cl-s{background:rgba(80,170,90,.25)}.cl-p{background:rgba(255,185,56,.3)}.cl-a{background:rgba(230,90,70,.25)}
-.cl-mm{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:8px 0}
-.cl-mm i{font-style:normal;text-align:center;font-size:.6rem;padding:7px 0;border-radius:6px;background:var(--soft);color:var(--muted)}
-.cl-mm i.on{background:var(--green);color:var(--green-fg);font-weight:700}
-.cl-x{margin-left:auto;border:0;background:var(--soft);color:var(--tomato);width:32px;height:32px;border-radius:50%;font-weight:700;cursor:pointer;flex:none}
+nav button{font-size:.82rem;padding:11px 2px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 4px;padding:5px;background:var(--soft);border-radius:14px}
+.seg2 button{padding:10px 6px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.seg2 button[aria-selected="true"]{background:var(--green);color:var(--green-fg)}
+.clima{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.meses{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.meses button{padding:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
+.meses button.sel{background:var(--green);color:var(--green-fg);border-color:var(--green)}
+.gr{margin:14px 0}
+.gr h3{font-size:1rem;margin:0 0 6px}
+.it{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0}
+.it span{flex:1;font-size:.92rem}
+.it button{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:10px;padding:6px 10px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.tag{flex:none;font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--green)}
+.tag.p{color:var(--muted)}
+.barra{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0}
+.barra div{text-align:center;font-size:.6rem;padding:7px 0;border-radius:6px;background:var(--soft);color:var(--muted)}
+.barra .i{background:var(--green);color:var(--green-fg)}
+.barra .p{background:#9fd39a;color:#17361c}
+.barra .c{background:#e2b43a;color:#2b2208}
+.leg{font-size:.78rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.dica{background:var(--soft);border-left:4px solid var(--tomato);padding:12px 14px;border-radius:10px;font-size:.92rem;margin:12px 0}
+.vazio{color:var(--muted);font-size:.9rem}
+.reg-t li{margin:8px 0}
+nav{position:fixed;top:auto;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:640px;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;border-radius:0;border-width:1px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.08);z-index:30}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;font-size:.7rem;font-weight:600;background:transparent;color:var(--muted)}
+nav button[aria-selected="true"]{background:var(--soft);color:var(--green)}
+main{padding-bottom:104px}
+.hero{padding-bottom:36px}
 </style>
 </head>
 <body>
@@ -210,11 +222,11 @@ nav button{padding:12px 2px;font-size:.84rem}
 </div></div>
 <main>
 <header class="hero"><div class="logo">🍅</div><h1>AgroGuia</h1><p>Manual agrícola e assistência técnica para quem produz.</p><button class="kebab" id="mnu" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><div class="menu" id="mnu-list" hidden><div class="mnu-user" id="mnu-user" hidden></div><button data-pg="sup">Suporte</button><button data-pg="ter">Termos e condições</button><button id="mnu-sair" hidden>Sair</button></div></header>
-<nav role="tablist">
-<button role="tab" id="t-manual" aria-selected="true">Manual</button>
-<button role="tab" id="t-cal" aria-selected="false">Calendário</button>
-<button role="tab" id="t-calc" aria-selected="false">Calculadora</button>
-<button role="tab" id="t-ajuda" aria-selected="false">Assistência</button>
+<nav role="tablist" aria-label="Menu principal">
+<button role="tab" id="t-manual" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5V19c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v13.5"/></svg><span>Manual</span></button>
+<button role="tab" id="t-cal" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendário</span></button>
+<button role="tab" id="t-calc" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg><span>Calculadora</span></button>
+<button role="tab" id="t-ajuda" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.2-1.5 2-4 2h-2"/></svg><span>Assistência</span></button>
 </nav>
 
 <section id="manual">
@@ -430,21 +442,40 @@ nav button{padding:12px 2px;font-size:.84rem}
 
 <section id="cal" hidden>
 <h2>Calendário agrícola</h2>
-<p class="sub">O que plantar em cada mês, na sua província.</p>
-<label for="cl-prov">Província</label><select id="cl-prov"></select>
-<div class="cl-sea" id="cl-sea"></div>
-<div class="seg" id="cl-seg"><button data-v="mes" aria-selected="true">Calendário</button><button data-v="cult" aria-selected="false">Cultura</button><button data-v="reg" aria-selected="false">Região</button><button data-v="ativ" aria-selected="false">Atividades</button></div>
-<div id="cl-mes"><div class="cl-g" id="cl-grid"></div><div class="box" id="cl-card"></div><h2>Alertas agrícolas</h2><div class="box" id="cl-al"></div></div>
-<div id="cl-cult" hidden><label for="cl-sel">Escolha a cultura</label><select id="cl-sel"></select><div id="cl-cres"></div></div>
-<div id="cl-reg" hidden></div>
-<div id="cl-ativ" hidden><div class="box"><h3>Registar trabalho na machamba</h3>
-<label for="cl-data">Data</label><input id="cl-data" type="date">
-<label for="cl-ac">Cultura</label><select id="cl-ac"></select>
-<label for="cl-tipo">Trabalho feito</label><select id="cl-tipo"><option>Sementeira</option><option>Capina</option><option>Adubação</option><option>Rega</option><option>Combate a pragas</option><option>Colheita</option><option>Outro</option></select>
-<label for="cl-nota">Nota (opcional)</label><input id="cl-nota" maxlength="120" placeholder="Ex.: 2 linhas de milho, 20 m">
-<button class="go" id="cl-add">Guardar trabalho</button></div>
-<h2>Meu registo</h2><div id="cl-lista"></div></div>
-<p class="note">Calendário de referência. As datas mudam com a chuva, a altitude e o solo do seu distrito: confirme com o técnico agrário antes de semear.</p>
+<div class="seg2" id="k-sub">
+<button data-sub="mes" aria-selected="true">📅 Calendário</button><button data-sub="cult" aria-selected="false">🌱 Por cultura</button>
+<button data-sub="reg" aria-selected="false">📍 Por região</button><button data-sub="ativ" aria-selected="false">✅ Minhas atividades</button>
+</div>
+<div id="k-pv">
+<label for="k-prov">Província</label>
+<select id="k-prov"><option>Niassa</option><option>Nampula</option><option>Sofala</option><option>Maputo</option></select>
+<p class="clima" id="k-clima"></p>
+</div>
+<div id="k-mes"><div class="meses" id="k-meses"></div><div id="k-painel"></div></div>
+<div id="k-cult" hidden><label for="k-cu">Cultura</label><select id="k-cu"></select><div id="k-barra"></div></div>
+<div id="k-reg" hidden></div>
+<div id="k-ativ" hidden>
+<p class="sub">Registre o que você fez na machamba. Fica guardado neste celular.</p>
+<label for="v-data">Data</label><input id="v-data" type="date">
+<label for="v-cu">Cultura ou criação</label><select id="v-cu"></select>
+<label for="v-tp">O que você fez?</label>
+<select id="v-tp"><option>Semeei</option><option>Transplantei</option><option>Adubei</option><option>Reguei</option><option>Capinei</option><option>Tratei pragas ou doenças</option><option>Colhi</option><option>Vendi</option><option>Outro</option></select>
+<label for="v-nt">Anotação (opcional)</label><textarea id="v-nt" style="min-height:70px"></textarea>
+<button class="go" id="v-add">Registrar</button>
+<div id="v-lista"></div>
+</div>
+<details style="margin-top:18px"><summary>Fontes e como foi feito</summary><div>
+<p>Cada época combina três coisas: o período de chuvas de cada região, a temperatura que cada cultura aceita e as épocas de sementeira dos manuais técnicos. <b>Ideal</b> é a melhor época. <b>Possível</b> é a época que só funciona com rega ou cuidados extras. As datas mudam com o ano, a altitude e o solo do seu distrito. Por isso, em caso de dúvida, fale com o serviço de agricultura (SDAE) do distrito.</p>
+<ul>
+<li>FAO (2021). Moçambique: meios de vida agrícolas e segurança alimentar. Calendário sazonal e períodos de chuva e de sementeira por região.</li>
+<li>FEWS NET (outubro de 2026). Perspetiva de segurança alimentar de Moçambique. Segunda época de hortícolas.</li>
+<li>Calendário agrícola, fertilizantes e adubos (UNESCO). Milho de sequeiro, culturas de sequeiro e de regadio.</li>
+<li>IIAM e Embrapa (2015). Horticultura em Moçambique. Época do tomate.</li>
+<li>Manual de maneio da cultura de batata-reno (2018). Épocas de sementeira e zonas produtoras.</li>
+<li>Ministério da Agricultura (2021). Prognóstico da estação chuvosa e recomendações agrotécnicas.</li>
+<li>IIAM. Manual ilustrado de milho e leguminosas. Datas de sementeira por região.</li>
+</ul></div></details>
+<p class="note">Alertas e lembretes no celular: em breve.</p>
 </section>
 
 <section id="calc" hidden>
@@ -519,9 +550,9 @@ var CONFIG={whatsapp:"258869655239"};
 
 var $=function(i){return document.getElementById(i)};
 function ver(v){
-  $("manual").hidden=v!=="manual";$("ajuda").hidden=v!=="ajuda";$("calc").hidden=v!=="calc";$("cal").hidden=v!=="cal";$("t-cal").setAttribute("aria-selected",v==="cal");
+  $("manual").hidden=v!=="manual";$("ajuda").hidden=v!=="ajuda";$("calc").hidden=v!=="calc";$("cal").hidden=v!=="cal";
   $("t-manual").setAttribute("aria-selected",v==="manual");
-  $("t-ajuda").setAttribute("aria-selected",v==="ajuda");$("t-calc").setAttribute("aria-selected",v==="calc");
+  $("t-ajuda").setAttribute("aria-selected",v==="ajuda");$("t-calc").setAttribute("aria-selected",v==="calc");$("t-cal").setAttribute("aria-selected",v==="cal");
   try{history.replaceState(null,"","#"+(v==="ajuda"?"assistencia":v==="calc"?"calculadora":v==="cal"?"calendario":"manual"))}catch(e){}
   window.scrollTo(0,0);
 }
@@ -694,71 +725,103 @@ $("regiao").onchange=function(){$("regiao-o").hidden=this.value!=="Outra"};
 })();
 
 (function(){
-var M=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],MF=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-var G=[0,"Vigie a lagarta-do-funil no milho novo","Vigie ferrugem e manchas no feijão (tempo húmido)","Capine e vigie a broca do colmo","Colha e seque bem o grão antes de guardar","Guarde só grão seco e vistorie o gorgulho","Monitore a mosca-branca e a traça do tomateiro","Monitore mosca-branca e pulgões nas hortícolas","Faça composto e prepare esterco curtido","Limpe o terreno e retire restos de plantas doentes","Prepare o terreno e arranje semente de qualidade","Prepare as covas e semeie com as primeiras chuvas regulares","Faça a 1.ª sacha e vigie a lagarta-do-funil"];
-var V="Semeie no viveiro e transplante cerca de 4 semanas depois.";
-var P={
-niassa:{n:"Niassa",chu:"Out–Mar",sec:"Abr–Set",alt:"Planalto fresco, cerca de 1 000 a 1 400 m (Lichinga fica a cerca de 1 360 m).",cl:"Ameno a fresco, com noites frias na época seca.",so:"Muitas vezes ácidos e argilosos. Calcário (calagem) e adubo orgânico ajudam; peça orientação ao técnico.",
-rec:["Semeie com as chuvas já bem estabelecidas: o frio alonga o ciclo.","Milho consociado com feijão dá bom resultado; faça rotação com leguminosas.","Na época fresca, repolho, alface e batata-reno vão bem com rega.","Use cobertura morta para guardar humidade na época seca."],
-c:[["Milho","🌽",[11,12],0,"Semeie com as primeiras chuvas regulares."],["Feijão","🌱",[12,1,6],0,"Em Jun, só em terras baixas húmidas."],["Soja","🫘",[11,12],0,"Use semente inoculada."],["Batata-reno","🥔",[12,1,4,5],0,"Terra solta e bem drenada; na época fresca precisa de rega."],["Amendoim","🥜",[12,1],0,"Solo solto e sem encharcar."],["Tomate","🍅",[4,5],1,V],["Repolho","🥬",[3,4,8,9],1,V],["Alface","🥗",[4,5,6,7],1,"Regue de manhã e transplante ao fim da tarde."]]},
-nampula:{n:"Nampula",chu:"Nov–Abr",sec:"Mai–Out",alt:"Do litoral baixo ao planalto interior, de cerca de 0 a 600 m ou mais.",cl:"Quente e tropical, com chuva e seca bem marcadas; mais fresco no planalto.",so:"Maioritariamente bem drenados no planalto; no litoral há solos mais arenosos. Confirme com o técnico do distrito.",
-rec:["Semeie milho, amendoim e feijão nhemba com as chuvas regulares de Dez/Jan.","Consocie e faça rotação de culturas (milho e mandioca com leguminosas).","Mandioca e batata-doce aguentam melhor períodos curtos de seca.","Hortícolas na época fresca (Mai–Ago), perto de água para regar."],
-c:[["Milho","🌽",[11,12,1],0,"Semeie com a chuva bem estabelecida."],["Feijão nhemba","🫘",[12,1],0,"Semeie em Dez/Jan; não gosta de encharcar."],["Amendoim","🥜",[12,1],0,"Solo solto; sacha cedo."],["Mandioca","🌿",[11,12,1,2],0,"Use estacas sãs, de plantas sem doença."],["Batata-doce","🍠",[12,1,2,3],0,"Plante as ramas em camalhões."],["Algodão","🌸",[11,12],0,"Semeie cedo para melhor produção."],["Soja","🫘",[11,12],0,"Use semente inoculada."],["Gergelim","🌾",[12,1],0,"Semeie em linhas, com solo bem drenado."],["Tomate","🍅",[4,5,6],1,V],["Repolho","🥬",[4,5,6],1,V],["Alface","🥗",[4,5,6,7],1,"Regue de manhã e transplante ao fim da tarde."]]},
-sofala:{n:"Sofala",chu:"Nov–Abr",sec:"Mai–Out",alt:"Planície costeira e vales de rios, de baixa altitude.",cl:"Quente e húmido, com chuvas fortes entre Dez e Mar e risco de ciclones e cheias.",so:"Aluviões férteis junto aos rios; as zonas baixas encharcam. Para culturas de sequeiro escolha terreno bem drenado.",
-rec:["Evite semear onde alaga; acompanhe os avisos de cheias do distrito.","Semeie milho e feijão nhemba de Dez até meados de Jan.","Arroz e hortícolas aproveitam as zonas baixas húmidas, quando não há risco de cheia.","Hortícolas na época fresca (Mai–Ago), com rega."],
-c:[["Milho","🌽",[12,1],0,"Semeie de Dez até meados de Jan."],["Feijão nhemba","🫘",[12,1],0,"Semeie até meados de Jan."],["Arroz","🌾",[12,1],0,"Em terras baixas húmidas, sem risco de cheia."],["Mapira","🌾",[12,1],0,"Aguenta melhor a seca que o milho."],["Soja","🫘",[11,12],0,"Semeie em Nov–Dez, com semente inoculada."],["Amendoim","🥜",[12,1],0,"Solo solto e bem drenado."],["Mandioca","🌿",[11,12,1,2,3],0,"Use estacas sãs."],["Gergelim","🌾",[1,2],0,"Semeie em solo bem drenado."],["Tomate","🍅",[4,5,6],1,V],["Repolho","🥬",[3,4,5],1,V],["Cebola","🧅",[3,4,5],1,V],["Alface","🥗",[4,5,6,7],1,"Regue de manhã e transplante ao fim da tarde."]]},
-maputo:{n:"Maputo",chu:"Out–Mar",sec:"Abr–Set",alt:"Sul do país, planície costeira de baixa altitude.",cl:"Subtropical: verão quente e húmido, inverno fresco e seco. A chuva é irregular.",so:"Solos arenosos, que secam depressa, e aluviões férteis nos vales (Umbelúzi, Incomáti). Composto e cobertura morta ajudam.",
-rec:["Semeie milho em Nov–Dez com a chuva estabelecida; amendoim até Jan.","Escolha variedades tolerantes à seca.","Tomate, repolho e cebola dão melhor na época fresca (Abr–Ago), com rega.","Proteja as hortícolas do vento seco com cobertura morta."],
-c:[["Milho","🌽",[11,12],0,"Semeie em Nov–Dez, com variedade tolerante à seca."],["Feijão nhemba","🫘",[11,12,1],0,"Semeie com a chuva estabelecida."],["Amendoim","🥜",[12,1],0,"Semeie até Jan."],["Mandioca","🌿",[11,12,1],0,"Use estacas sãs."],["Batata-doce","🍠",[11,12,1,2,3],0,"Plante as ramas em camalhões."],["Batata-reno","🥔",[3,4,7,8],0,"Terra solta; regue com regularidade."],["Tomate","🍅",[3,4,5,6],1,V],["Repolho","🥬",[2,3,4,5],1,V],["Cebola","🧅",[4,5,6],1,V],["Alface","🥗",[3,4,5,6,7,8],1,"Regue de manhã e transplante ao fim da tarde."]]}};
-function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var pv=g("agroguia_prov");if(!P[pv])pv="niassa";
-var hoje=new Date().getMonth()+1,mes=hoje,nomes=[];
-function opt(el,v,t){var o=document.createElement("option");o.value=v;o.textContent=t;el.appendChild(o)}
-Object.keys(P).forEach(function(k){opt($("cl-prov"),k,P[k].n);P[k].c.forEach(function(c){if(nomes.indexOf(c[0])<0)nomes.push(c[0])})});
-nomes.sort();nomes.forEach(function(n){opt($("cl-sel"),n,n);opt($("cl-ac"),n,n)});opt($("cl-ac"),"Geral","Outra / geral");
-$("cl-prov").value=pv;
-function chips(ms){return M.map(function(x,i){return"<i"+(ms.indexOf(i+1)>-1?' class="on"':"")+">"+x+"</i>"}).join("")}
-function rSea(){var p=P[pv];$("cl-sea").innerHTML="<span>🌧️ Chuvas: "+p.chu+"</span><span>☀️ Seca: "+p.sec+"</span>"}
-function alertas(p,m){var r=[],nx=m%12+1;p.c.forEach(function(c){if(c[2].indexOf(m)>-1)r.push(["s",(c[3]?"Semear no viveiro: ":"Semear: ")+c[0],"Este mês",c[1]]);else if(c[2].indexOf(nx)>-1)r.push(["p",(c[3]?"Preparar o viveiro de ":"Preparar o terreno para ")+c[0].toLowerCase(),"Próximo mês",c[1]])});r.push(["a",G[m],"Nos próximos dias","🐞"]);return r}
-var TG={s:"Semear",p:"Preparar",a:"Atenção"};
-function rMes(){
-  var p=P[pv];
-  $("cl-grid").innerHTML=M.map(function(x,i){return'<button data-m="'+(i+1)+'" class="'+(i+1===mes?"on":"")+'">'+x+"</button>"}).join("");
-  $("cl-grid").querySelectorAll("button").forEach(function(b){b.onclick=function(){mes=+b.dataset.m;rMes()}});
-  var cs=p.c.filter(function(c){return c[2].indexOf(mes)>-1});
-  $("cl-card").innerHTML="<h3>"+MF[mes-1]+(mes===hoje?" (este mês)":"")+'</h3><p class="sub" style="margin:0 0 6px"><b>'+(cs.length?"Época de sementeira":"Manutenção e preparação")+"</b> em "+p.n+"</p>"+(cs.length?cs.map(function(c){return'<div class="cl-it"><span class="cl-ic">'+c[1]+"</span><div><b>"+c[0]+"</b><br><small>"+c[4]+"</small></div></div>"}).join(""):"<p>Sem sementeiras principais neste mês. Foque na colheita, na limpeza do terreno e na preparação da próxima época.</p>");
-  $("cl-al").innerHTML=alertas(p,mes).map(function(a){return'<div class="cl-it"><span class="cl-ic">'+a[3]+"</span><div><b>"+a[1]+"</b><br><small>"+a[2]+'</small></div><span class="cl-tag cl-'+a[0]+'">'+TG[a[0]]+"</span></div>"}).join("");
-}
-function rCult(){var n=$("cl-sel").value,h="";Object.keys(P).forEach(function(k){var c=P[k].c.filter(function(x){return x[0]===n})[0];h+='<div class="box"><h3>'+P[k].n+"</h3>"+(c?'<div class="cl-mm">'+chips(c[2])+"</div><p>"+c[4]+"</p>":'<p class="sub">Não é cultura principal nesta província.</p>')+"</div>"});$("cl-cres").innerHTML=h}
-function rReg(){var p=P[pv];$("cl-reg").innerHTML='<div class="box"><h3>'+p.n+"</h3><p><b>Relevo e altitude:</b> "+p.alt+"</p><p><b>Clima:</b> "+p.cl+"</p><p><b>Solos:</b> "+p.so+'</p></div><div class="box"><h3>Recomendações locais</h3><ul>'+p.rec.map(function(r){return"<li>"+r+"</li>"}).join("")+"</ul></div>"}
-var IC={"Sementeira":"🌱","Capina":"🌿","Adubação":"🧪","Rega":"💧","Combate a pragas":"🐞","Colheita":"🧺","Outro":"📝"};
-function lerA(){try{return JSON.parse(g("agroguia_ativ")||"[]")}catch(e){return[]}}
-function rAtiv(){
-  var l=lerA().sort(function(a,b){return a.d<b.d?1:-1}),box=$("cl-lista");box.innerHTML="";
-  if(!l.length){box.innerHTML='<p class="sub">Ainda não registou nenhum trabalho.</p>';return}
-  l.forEach(function(x){
-    var d=document.createElement("div");d.className="cl-it";
-    var i=document.createElement("span");i.className="cl-ic";i.textContent=IC[x.t]||"📝";
-    var t=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");
-    b.textContent=x.t+" · "+x.c;sm.textContent=x.d.split("-").reverse().join("/")+(x.n?" — "+x.n:"");
-    t.appendChild(b);t.appendChild(document.createElement("br"));t.appendChild(sm);
-    var r=document.createElement("button");r.className="cl-x";r.textContent="✕";r.setAttribute("aria-label","Apagar");
-    r.onclick=function(){sv("agroguia_ativ",JSON.stringify(lerA().filter(function(y){return y.id!==x.id})));rAtiv()};
-    d.appendChild(i);d.appendChild(t);d.appendChild(r);box.appendChild(d);
-  });
-}
-var hj=new Date();$("cl-data").value=hj.getFullYear()+"-"+("0"+(hj.getMonth()+1)).slice(-2)+"-"+("0"+hj.getDate()).slice(-2);
-$("cl-add").onclick=function(){
-  var d=$("cl-data").value;if(!d){$("cl-data").focus();return}
-  var l=lerA();l.push({id:Date.now(),d:d,c:$("cl-ac").value,t:$("cl-tipo").value,n:$("cl-nota").value.trim()});
-  sv("agroguia_ativ",JSON.stringify(l));$("cl-nota").value="";rAtiv();
-};
-$("cl-prov").onchange=function(){pv=this.value;sv("agroguia_prov",pv);rSea();rMes();rReg()};
-$("cl-sel").onchange=rCult;
-var vs=["mes","cult","reg","ativ"],sb=$("cl-seg").querySelectorAll("button");
-sb.forEach(function(b){b.onclick=function(){vs.forEach(function(v){$("cl-"+v).hidden=v!==b.dataset.v});sb.forEach(function(x){x.setAttribute("aria-selected",x===b)})}});
-rSea();rMes();rCult();rReg();rAtiv();
+  var MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+      ML=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  var P={Niassa:{r:"Norte",ch:[11,12,1,2,3,4,5]},Nampula:{r:"Norte",ch:[11,12,1,2,3,4,5]},Sofala:{r:"Centro",ch:[10,11,12,1,2,3,4]},Maputo:{r:"Sul",ch:[10,11,12,1,2,3,4]}};
+  var C={
+    tomate:{n:"Tomate",e:"🍅",h:[3,5],tr:1,d:{Niassa:[[4,5,8,9,10],[3,6,7]],Nampula:[[4,5,6,7],[3,8,9]],Sofala:[[4,5,6,7],[3,8]],Maputo:[[3,4,5,6],[7,8,9]]}},
+    milho:{n:"Milho",e:"🌽",h:[4,5],d:{Niassa:[[11,12],[1]],Nampula:[[11,12],[1]],Sofala:[[11,12],[10,1]],Maputo:[[11,12],[10,1]]}},
+    feijao:{n:"Feijão",e:"🌱",h:[3,4],d:{Niassa:[[12,1],[11]],Nampula:[[12,1],[11]],Sofala:[[12,1],[11]],Maputo:[[11,12],[1]]}},
+    alface:{n:"Alface",e:"🥗",h:[2,3],tr:1,d:{Niassa:[[4,5,6,7,8,9],[3,10]],Nampula:[[5,6,7],[4,8]],Sofala:[[5,6,7],[4,8]],Maputo:[[4,5,6,7,8],[3,9]]}},
+    repolho:{n:"Repolho",e:"🥬",h:[3,4],tr:1,d:{Niassa:[[4,5,6,7,8],[3,9]],Nampula:[[5,6,7],[4,8]],Sofala:[[5,6,7],[4,8]],Maputo:[[4,5,6,7],[3,8]]}},
+    batata:{n:"Batata-reno",e:"🥔",h:[3,4],d:{Niassa:[[11,12,1,5,6,7],[2,3,8]],Nampula:[[12,1],[11,2,3,5,6,7]],Sofala:[[5,6,7],[11,12,1,2,3,8]],Maputo:[[5,6,7],[3,4,8]]}},
+    pepino:{n:"Pepino",e:"🥒",h:[2,3],d:{Niassa:[[9,10,11],[8,12,1,2]],Nampula:[[4,5,6,9,10],[3,7,8,11]],Sofala:[[4,5,8,9],[3,6,7,10]],Maputo:[[9,10,2,3],[8,11,1,4]]}}
+  };
+  var REG={
+    Niassa:["Planalto fresco e de altitude, na região de Lichinga. É boa para batata-reno e para hortícolas de clima fresco, como alface e repolho.","As chuvas vão de novembro a maio. A principal sementeira de milho e feijão é em novembro e dezembro.","Com tempo húmido aumentam as doenças causadas por fungos, como a requeima na batata e no tomate. Dê espaço às plantas e regue na base.","As noites frias de maio a agosto atrasam o tomate e o pepino. Use cobertura de palha e proteja as mudas."],
+    Nampula:["Região norte, mais quente nas zonas baixas. As chuvas vão de novembro a maio.","Milho e feijão no início das chuvas, em novembro e dezembro.","A batata-reno só vai bem nas zonas mais altas e frescas, como Malema.","Hortícolas na época seca e fresca (abril a agosto), com rega."],
+    Sofala:["Região centro, com planícies de baixa altitude perto da costa, quentes e húmidas. As chuvas vão de outubro a abril.","Milho e feijão no começo e no meio das chuvas. Hortícolas na segunda época, de março a abril, em zonas baixas que guardam humidade.","Nas zonas baixas pode haver cheias. Semeie em terreno que não encharca.","A batata-reno vai bem em zonas mais altas e frescas, como Gorongosa."],
+    Maputo:["Região sul, com chuvas de outubro a abril e mais risco de seca. Prefira variedades de ciclo curto e semeie quando a chuva estiver bem estabelecida.","Milho e feijão em novembro e dezembro.","As hortícolas vão melhor na época fresca, que começa no fim de março, com regadio. O tomate tem a melhor época de março a junho.","A batata-reno é produzida em distritos como Moamba e Namaacha, na época fresca."]
+  };
+  var AK="agroguia_atividades",PK="agroguia_prov";
+  var prov="Niassa",mes=new Date().getMonth()+1;
+  try{var pv=localStorage.getItem(PK);if(P[pv])prov=pv}catch(e){}
+  function mod(m){return((m-1)%12+12)%12+1}
+  function has(a,m){return a.indexOf(m)>-1}
+  function span(k,a,b){var c=C[k],s=[];c.d[prov][0].forEach(function(m){for(var o=a;o<=b;o++){var x=mod(m+o);if(!has(s,x))s.push(x)}});return s}
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function hoje(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+  function lerA(){try{return JSON.parse(localStorage.getItem(AK)||"[]")}catch(e){return[]}}
+  function gravarA(l){try{localStorage.setItem(AK,JSON.stringify(l))}catch(e){}}
+  function addA(cu,tp,nt,dt){var l=lerA();l.unshift({id:Date.now(),d:dt||hoje(),c:cu,t:tp,n:nt||""});gravarA(l.slice(0,300));listaA()}
+  function listaA(){
+    var l=lerA(),h="";
+    if(!l.length)h='<p class="vazio">Ainda não há registos.</p>';
+    l.forEach(function(x){var d=String(x.d).split("-").reverse().join("/");h+='<div class="it"><span><b>'+esc(x.t)+'</b> · '+esc(x.c)+'<br><small>'+esc(d)+(x.n?" · "+esc(x.n):"")+'</small></span><button data-del="'+x.id+'">Apagar</button></div>'});
+    $("v-lista").innerHTML='<h3 style="margin:18px 0 6px">Meus registos</h3>'+h;
+  }
+  function linha(k,t,tag,tp){return '<div class="it"><span>'+C[k].e+' '+esc(t)+'</span>'+(tag?'<i class="tag'+(tag==="possível"?" p":"")+'">'+tag+'</i>':"")+'<button data-k="'+k+'" data-t="'+esc(tp)+'" data-x="'+esc(t)+'">Fiz</button></div>'}
+  function grupo(t,a){return a.length?'<div class="gr"><h3>'+t+'</h3>'+a.join("")+'</div>':""}
+  function htmlPainel(p,m){
+    var nx=mod(m+1),ch=has(P[p].ch,m),sem=[],tra=[],col=[],vig=[],pro=[];
+    prov=p;
+    Object.keys(C).forEach(function(k){
+      var c=C[k],d=c.d[p],nm=c.n.toLowerCase();
+      if(has(d[0],m))sem.push(linha(k,"Semear "+nm+(c.tr?" no viveiro":""),"ideal","Semeei"));
+      else if(has(d[1],m))sem.push(linha(k,"Semear "+nm+(c.tr?" no viveiro":""),"possível","Semeei"));
+      if(c.tr&&has(d[0],mod(m-1)))tra.push(linha(k,"Transplantar "+nm+" para o campo","","Transplantei"));
+      if(has(span(k,c.h[0],c.h[1]),m))col.push(linha(k,"Colher "+nm,"","Colhi"));
+      if(has(d[0],nx))pro.push(linha(k,(c.tr?"Preparar o viveiro de ":"Preparar o terreno e a semente de ")+nm+" (semeadura em "+ML[nx-1]+")","","Outro"));
+    });
+    if(has(span("tomate",1,3),m))vig.push(linha("tomate","Monitorar a mosca-branca e a traça no tomate","","Tratei pragas ou doenças"));
+    if(has(span("milho",0,1),m))vig.push(linha("milho","Vigiar a lagarta-do-funil no milho novo","","Tratei pragas ou doenças"));
+    if(has(span("repolho",1,3),m))vig.push(linha("repolho","Vigiar a traça-das-crucíferas no repolho","","Tratei pragas ou doenças"));
+    if(ch&&has(span("batata",1,3),m))vig.push(linha("batata","Vigiar a requeima na batata, com tempo húmido","","Tratei pragas ou doenças"));
+    var dica=(m===P[p].ch[0]?"Início das chuvas: prepare o terreno e a semente de milho e feijão. ":"")+(ch?"Época chuvosa: capine cedo, evite encharcamento e vigie doenças causadas por humidade.":"Época seca ou fresca: regue com regularidade, cubra o solo com palha e vigie pulgões e mosca-branca.");
+    var h='<h3 style="margin:4px 0">'+ML[m-1].charAt(0).toUpperCase()+ML[m-1].slice(1)+'</h3>';
+    h+='<div class="dica"><b>Dica do mês:</b> '+dica+'</div>';
+    h+=grupo("Semear agora",sem)+grupo("Transplantar",tra)+grupo("Colher",col)+grupo("Vigilância",vig)+grupo("Próximas atividades",pro);
+    if(!sem.length&&!tra.length&&!col.length&&!vig.length&&!pro.length)h+='<p class="vazio">Neste mês, o foco é cuidar do que já está plantado.</p>';
+    return h;
+  }
+  function barra(k){
+    var c=C[k],d=c.d[prov],h=span(k,c.h[0],c.h[1]),a="",b="";
+    for(var m=1;m<=12;m++){a+='<div class="'+(has(d[0],m)?"i":has(d[1],m)?"p":"")+'">'+MES[m-1]+'</div>';b+='<div class="'+(has(h,m)?"c":"")+'">'+MES[m-1]+'</div>'}
+    return '<h3 style="margin:14px 0 4px">Semear</h3><div class="barra">'+a+'</div><h3 style="margin:10px 0 4px">Colher</h3><div class="barra">'+b+'</div>'
+      +'<div class="leg"><span>🟩 Ideal</span><span>🟢 Possível, com rega ou cuidados</span><span>🟨 Colheita</span></div>'
+      +'<p>Começa a colher cerca de '+c.h[0]+' a '+c.h[1]+' meses depois de semear. Os meses mostrados são para '+prov+'.</p><button class="back" id="k-man" style="width:100%">Ver o manual de '+c.n.toLowerCase()+'</button>';
+  }
+  function clima(){
+    var ch=P[prov].ch,a=ch[0],b=ch[ch.length-1];
+    $("k-clima").textContent="Região "+P[prov].r+" · Época chuvosa: "+MES[a-1]+" a "+MES[b-1]+" · Época seca: "+MES[mod(b+1)-1]+" a "+MES[mod(a-1)-1];
+  }
+  function render(){
+    clima();
+    var mm="";for(var m=1;m<=12;m++)mm+='<button data-m="'+m+'" class="'+(m===mes?"sel":"")+'">'+MES[m-1]+'</button>';
+    $("k-meses").innerHTML=mm;
+    $("k-painel").innerHTML=htmlPainel(prov,mes);
+    var kc=$("k-cu").value;if(!C[kc])kc="tomate";$("k-barra").innerHTML=barra(kc);
+    $("k-reg").innerHTML='<h3 style="margin:14px 0 6px">'+prov+'</h3><ul class="reg-t">'+REG[prov].map(function(t){return"<li>"+esc(t)+"</li>"}).join("")+"</ul>";
+  }
+  var ck="";Object.keys(C).forEach(function(k){ck+='<option value="'+k+'">'+C[k].n+'</option>'});
+  $("k-cu").innerHTML=ck;
+  $("v-cu").innerHTML=ck+"<option>Frangos</option><option>Suínos</option><option>Caprinos</option><option>Outra</option>";
+  $("v-data").value=hoje();$("k-prov").value=prov;
+  function sub(x){
+    document.querySelectorAll("#k-sub button").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-sub")===x))});
+    $("k-mes").hidden=x!=="mes";$("k-cult").hidden=x!=="cult";$("k-reg").hidden=x!=="reg";$("k-ativ").hidden=x!=="ativ";$("k-pv").hidden=x==="ativ";
+    if(x==="ativ")listaA();
+  }
+  document.querySelectorAll("#k-sub button").forEach(function(b){b.onclick=function(){sub(b.getAttribute("data-sub"))}});
+  $("k-prov").onchange=function(){prov=this.value;try{localStorage.setItem(PK,prov)}catch(e){}render()};
+  $("k-cu").onchange=function(){$("k-barra").innerHTML=barra(this.value)};
+  $("k-meses").onclick=function(e){var b=e.target.closest("button");if(!b)return;mes=+b.getAttribute("data-m");render()};
+  $("k-painel").onclick=function(e){var b=e.target.closest("button");if(!b)return;addA(C[b.getAttribute("data-k")].n,b.getAttribute("data-t"),b.getAttribute("data-x"));b.textContent="Registrado";b.disabled=true};
+  $("k-barra").onclick=function(e){var b=e.target.closest("button");if(!b)return;ver("manual");openG($("k-cu").value)};
+  $("v-add").onclick=function(){addA($("v-cu").value,$("v-tp").value,$("v-nt").value.trim(),$("v-data").value);$("v-nt").value=""};
+  $("v-lista").onclick=function(e){var b=e.target.closest("button");if(!b)return;var id=+b.getAttribute("data-del");gravarA(lerA().filter(function(x){return x.id!==id}));listaA()};
+  render();sub("mes");
+  if(typeof globalThis!=="undefined")globalThis.__T={htmlPainel:htmlPainel,barra:barra};
 })();
 </script>
 </body>
